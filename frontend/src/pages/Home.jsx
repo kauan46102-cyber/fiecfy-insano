@@ -1,0 +1,324 @@
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Menu, Music2, Play, RefreshCw, Search, WifiOff } from 'lucide-react';
+import { toast } from 'sonner';
+import api from '../services/api';
+import { usePlayer } from '../context/PlayerContext';
+import Sidebar from '../components/Sidebar';
+import PlaylistCard from '../components/PlaylistCard';
+import CategoryCard from '../components/CategoryCard';
+import SongRow from '../components/SongRow';
+import GlowButton from '../components/GlowButton';
+import PlayerBar from '../components/PlayerBar';
+import { HomeSkeleton, SongRowSkeleton } from '../components/SkeletonCard';
+
+const CATEGORIAS = ['Em alta', 'Músicas', 'Jogos'];
+
+export default function Home() {
+  const { musicaAtual, tocando, tocarMusica } = usePlayer();
+
+  const [playlists, setPlaylists] = useState([]);
+  const [musicas, setMusicas] = useState([]);
+  const [pagina, setPagina] = useState(1);
+  const [ultimaPagina, setUltimaPagina] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [busca, setBusca] = useState('');
+  const [categoria, setCategoria] = useState('');
+  const [carregando, setCarregando] = useState(true);
+  const [carregandoMusicas, setCarregandoMusicas] = useState(false);
+  const [erro, setErro] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
+
+  const usuario = JSON.parse(localStorage.getItem('user') || 'null');
+
+  function aplicarMusicas(payload) {
+    setMusicas(payload.data);
+    setPagina(payload.meta.current_page);
+    setUltimaPagina(payload.meta.last_page);
+    setTotal(payload.meta.total);
+  }
+
+  async function carregarTudo() {
+    setCarregando(true);
+    setErro(false);
+
+    try {
+      const [respostaPlaylists, respostaMusicas] = await Promise.all([
+        api.get('/playlists'),
+        api.get('/songs'),
+      ]);
+
+      setPlaylists(respostaPlaylists.data.data);
+      aplicarMusicas(respostaMusicas.data);
+    } catch {
+      setErro(true);
+      toast.error('Não foi possível carregar o catálogo.');
+    } finally {
+      setCarregando(false);
+    }
+  }
+
+  useEffect(() => {
+    carregarTudo();
+  }, []);
+
+  async function buscarMusicas(novaPagina = 1, novaCategoria = categoria, novaBusca = busca) {
+    setCarregandoMusicas(true);
+
+    try {
+      const resposta = await api.get('/songs', {
+        params: {
+          page: novaPagina,
+          category: novaCategoria || undefined,
+          search: novaBusca.trim() || undefined,
+        },
+      });
+
+      aplicarMusicas(resposta.data);
+    } catch {
+      toast.error('Erro ao buscar músicas.');
+    } finally {
+      setCarregandoMusicas(false);
+    }
+  }
+
+  function enviarBusca(event) {
+    event.preventDefault();
+    buscarMusicas(1, categoria, busca);
+  }
+
+  function alternarCategoria(nome) {
+    const novaCategoria = categoria === nome ? '' : nome;
+
+    setCategoria(novaCategoria);
+    buscarMusicas(1, novaCategoria, busca);
+  }
+
+  function tocarPlaylist(playlist) {
+    if (!playlist.songs || playlist.songs.length === 0) {
+      toast.info('Esta playlist ainda não possui músicas.');
+      return;
+    }
+
+    tocarMusica(playlist.songs[0], playlist.songs);
+    toast.success(`Tocando "${playlist.name}"`);
+  }
+
+  return (
+    <div className="min-h-screen flex bg-[#0b0914] text-white">
+      <Sidebar
+        playlists={playlists}
+        aoTocar={tocarPlaylist}
+        aberto={menuAberto}
+        aoFechar={() => setMenuAberto(false)}
+      />
+
+      <div className="flex-1 flex flex-col min-w-0 pb-24">
+        <header className="sticky top-0 z-30 h-16 px-4 md:px-7 bg-[#0c0916]/90 backdrop-blur-md flex items-center justify-between gap-4 border-b border-white/[0.05]">
+          <div className="flex items-center gap-3 flex-1 max-w-lg">
+            <button
+              type="button"
+              onClick={() => setMenuAberto(true)}
+              aria-label="Abrir menu"
+              className="md:hidden p-2 rounded-xl bg-[#18132b] text-slate-200 border border-violet-500/20"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            <form onSubmit={enviarBusca} className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={busca}
+                onChange={(event) => setBusca(event.target.value)}
+                placeholder="Buscar músicas ou artistas..."
+                className="w-full pl-11 pr-4 py-2 rounded-full bg-[#171425] text-sm text-white placeholder-slate-400 border border-white/[0.06] focus:border-violet-500/50 focus:outline-none"
+              />
+            </form>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <span className="hidden sm:block text-xs font-medium text-slate-300">
+              {usuario?.name || 'Ouvinte'}
+            </span>
+            <img
+              src="/assets/avatar_anime.jpg"
+              alt="Avatar"
+              className="w-9 h-9 rounded-full object-cover border border-violet-500/40"
+            />
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto space-y-7">
+          {carregando ? (
+            <HomeSkeleton />
+          ) : erro ? (
+            <div className="rounded-3xl bg-[#161228] border border-violet-500/20 p-10 text-center max-w-lg mx-auto mt-10">
+              <div className="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-4">
+                <WifiOff className="w-7 h-7" />
+              </div>
+              <h2 className="text-lg font-bold text-white">Servidor indisponível</h2>
+              <p className="text-sm text-slate-400 mt-2 mb-6">
+                Verifique se a API Laravel está rodando em http://127.0.0.1:8000
+              </p>
+              <GlowButton onClick={carregarTudo}>
+                <RefreshCw className="w-4 h-4" />
+                <span>Tentar novamente</span>
+              </GlowButton>
+            </div>
+          ) : (
+            <>
+              <section className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-[#150d29] min-h-[210px] p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-violet-950/50">
+                <div className="absolute inset-y-0 right-0 w-full sm:w-3/5 pointer-events-none">
+                  <img
+                    src="/assets/hero_gojo_right.jpg"
+                    alt="Banner FIECfy"
+                    className="w-full h-full object-cover object-center opacity-90"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, #150d29 0%, rgba(21,13,41,0.92) 25%, rgba(21,13,41,0.35) 60%, rgba(21,13,41,0.12) 100%)',
+                    }}
+                  />
+                </div>
+
+                <div className="relative z-10 max-w-md pt-1">
+                  <p className="text-lg font-semibold text-white/95">Bem-vindo ao</p>
+                  <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none mt-0.5">
+                    <span className="text-white">FIEC</span>
+                    <span className="text-[#9333ea]">fy</span>
+                  </h1>
+                  <p className="text-sm text-slate-200/90 mt-2.5">Sua música, do seu jeito.</p>
+
+                  <div className="mt-5">
+                    <GlowButton onClick={() => musicas[0] && tocarMusica(musicas[0], musicas)}>
+                      <Play className="w-4 h-4 fill-white" />
+                      <span>Ouvir agora</span>
+                    </GlowButton>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-lg md:text-xl font-bold text-white mb-3.5">Feito para você</h2>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {playlists.map((playlist) => (
+                    <PlaylistCard
+                      key={playlist.id}
+                      playlist={playlist}
+                      tocandoAgora={
+                        tocando && playlist.songs?.some((musica) => musica.id === musicaAtual?.id)
+                      }
+                      aoTocar={tocarPlaylist}
+                    />
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <div className="flex items-center justify-between mb-3.5">
+                  <h2 className="text-lg md:text-xl font-bold text-white">Navegue por categoria</h2>
+                  {categoria && (
+                    <button
+                      type="button"
+                      onClick={() => alternarCategoria(categoria)}
+                      className="text-xs text-violet-400 hover:text-violet-300 cursor-pointer"
+                    >
+                      Limpar filtro ({categoria})
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {CATEGORIAS.map((nome) => (
+                    <CategoryCard
+                      key={nome}
+                      nome={nome}
+                      ativo={categoria === nome}
+                      aoClicar={alternarCategoria}
+                    />
+                  ))}
+                </div>
+              </section>
+
+              <section className="rounded-3xl bg-[#130f22]/75 border border-white/[0.06] p-4 md:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h2 className="text-lg md:text-xl font-bold text-white">
+                      {categoria ? `Músicas em ${categoria}` : 'Catálogo de Músicas'}
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      {total} faixas • Página {pagina} de {ultimaPagina}
+                    </p>
+                  </div>
+
+                  {ultimaPagina > 1 && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={pagina <= 1 || carregandoMusicas}
+                        onClick={() => buscarMusicas(pagina - 1)}
+                        aria-label="Página anterior"
+                        className="p-2 rounded-xl bg-[#1c1633] hover:bg-violet-600/30 disabled:opacity-40 text-slate-200 border border-violet-500/20 cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      <span className="text-xs text-slate-300 px-2">
+                        {pagina} / {ultimaPagina}
+                      </span>
+
+                      <button
+                        type="button"
+                        disabled={pagina >= ultimaPagina || carregandoMusicas}
+                        onClick={() => buscarMusicas(pagina + 1)}
+                        aria-label="Próxima página"
+                        className="p-2 rounded-xl bg-[#1c1633] hover:bg-violet-600/30 disabled:opacity-40 text-slate-200 border border-violet-500/20 cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="hidden md:flex items-center justify-between gap-3 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 border-b border-white/[0.06] mb-2">
+                  <div className="flex-1">Título</div>
+                  <div className="w-44">Álbum</div>
+                  <div className="hidden lg:block w-28">Lançamento</div>
+                  <div className="w-14 text-right">Duração</div>
+                </div>
+
+                {carregandoMusicas ? (
+                  <div className="space-y-2">
+                    {[1, 2, 3, 4].map((n) => (
+                      <SongRowSkeleton key={n} />
+                    ))}
+                  </div>
+                ) : musicas.length === 0 ? (
+                  <div className="py-12 text-center text-slate-400">
+                    <Music2 className="w-10 h-10 mx-auto mb-2 text-violet-400/50" />
+                    <p className="text-sm">Nenhuma música encontrada.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-1">
+                    {musicas.map((musica, indice) => (
+                      <SongRow
+                        key={musica.id}
+                        musica={musica}
+                        indice={(pagina - 1) * 15 + indice}
+                        lista={musicas}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            </>
+          )}
+        </main>
+      </div>
+
+      <PlayerBar />
+    </div>
+  );
+}

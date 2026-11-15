@@ -1,0 +1,6 @@
+*
+!.gitignore
+!songs/
+!songs/**
+!covers/
+!covers/**
