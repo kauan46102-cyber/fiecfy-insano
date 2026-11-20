@@ -45,6 +45,16 @@ class SongController extends Controller
         ]);
     }
 
+    public function audio(int $id)
+    {
+        $song = Song::findOrFail($id);
+        $caminho = storage_path('app/public/'.$song->audio_url);
+
+        abort_unless(is_file($caminho), 404, 'Arquivo de áudio não encontrado.');
+
+        return response()->file($caminho);
+    }
+
     public function store(StoreSongRequest $request): JsonResponse
     {
         $data = $request->validated();

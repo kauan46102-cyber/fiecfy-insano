@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Music2, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
 import { formatDuration, resolveMediaUrl } from '../utils/formatters';
@@ -17,12 +16,6 @@ export default function PlayerBar() {
     alterarVolume,
   } = usePlayer();
 
-  const [capaFalhou, setCapaFalhou] = useState(false);
-
-  useEffect(() => {
-    setCapaFalhou(false);
-  }, [musicaAtual?.id]);
-
   const capa = resolveMediaUrl(musicaAtual?.cover_url || musicaAtual?.album?.cover_url);
   const total = duracao || musicaAtual?.duration || 0;
 
@@ -30,11 +23,14 @@ export default function PlayerBar() {
     <footer className="fixed bottom-0 left-0 right-0 z-40 h-20 bg-[#0d0917]/95 backdrop-blur-xl border-t border-violet-500/20 px-4 md:px-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0 w-1/3 md:w-64">
         <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#1e1836] border border-violet-500/20 shrink-0 flex items-center justify-center">
-          {capa && !capaFalhou ? (
+          {capa ? (
             <img
+              key={musicaAtual?.id}
               src={capa}
               alt={musicaAtual?.title}
-              onError={() => setCapaFalhou(true)}
+              onError={(event) => {
+                event.currentTarget.style.display = 'none';
+              }}
               className="w-full h-full object-cover"
             />
           ) : (

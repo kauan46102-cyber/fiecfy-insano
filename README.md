@@ -27,6 +27,8 @@ Usuário criado pelo seeder: `aluno@fiecfy.com` / `12345678`.
 
 O `storage:link` é obrigatório: as capas e os MP3 ficam em `storage/app/public` e são servidos por `/storage/...`.
 
+O player usa `GET /api/songs/{id}/audio`, que responde com `206 Partial Content` e aceita Range. Sem isso a barra de progresso não avança no `php artisan serve`.
+
 ## 2. Front-end (React + Vite + Tailwind)
 
 ```bash
@@ -50,13 +52,28 @@ As 5 faixas em `backend/storage/app/public/songs/`:
 | `naruto_shippuden_op1.mp3` | Hero's Come Back!! | nobodyknows+ |
 | `cruel_angels_thesis.mp3` | A Cruel Angel's Thesis | Yoko Takahashi |
 
-As capas `capa_1.jpg` a `capa_5.jpg` ficam em `backend/storage/app/public/covers/` e as capas de playlist são `cover_anime.jpg`, `cover_descobertas.jpg`, `cover_lofi.jpg` e `cover_top50.jpg`.
+Cada capa tem o mesmo nome do MP3 e fica em `backend/storage/app/public/covers/`: `kick_back.jpg`, `chouzetsu_dynamic.jpg`, `gurenge.jpg`, `naruto_shippuden_op1.jpg` e `cruel_angels_thesis.jpg`. As capas de playlist são `cover_anime.jpg`, `cover_descobertas.jpg`, `cover_lofi.jpg` e `cover_top50.jpg`.
 
 ## 4. Collection da API
 
 `database/FIECfy_ThunderClient_Postman_Collection.json` — importe no Thunder Client ou Postman, rode o Login e preencha a variável `token`.
 
-## 5. Deploy
+## 5. E-mail de boas-vindas (Mailtrap)
+
+Crie uma caixa em mailtrap.io, abra a aba SMTP Settings e copie usuário e senha para o `backend/.env`:
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=seu_usuario
+MAIL_PASSWORD=sua_senha
+MAIL_ENCRYPTION=tls
+```
+
+Depois rode `php artisan config:clear` e cadastre um usuário. O e-mail aparece na caixa do Mailtrap. Com `MAIL_MAILER=log` ele só é gravado em `storage/logs/laravel.log`.
+
+## 6. Deploy
 
 **API no Railway:** novo projeto com um banco MySQL e um serviço ligado ao repositório, com Root Directory `backend`. Variáveis do serviço:
 

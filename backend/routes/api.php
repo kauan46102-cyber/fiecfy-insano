@@ -24,7 +24,8 @@ Route::get('/artists/{id}', [ArtistController::class, 'show']);
 Route::get('/albums', [AlbumController::class, 'index']);
 Route::get('/albums/{id}', [AlbumController::class, 'show']);
 Route::get('/songs', [SongController::class, 'index']);
-Route::get('/songs/{id}', [SongController::class, 'show']);
+Route::get('/songs/{id}', [SongController::class, 'show'])->whereNumber('id');
+Route::get('/songs/{id}/audio', [SongController::class, 'audio'])->whereNumber('id');
 Route::get('/playlists', [PlaylistController::class, 'index']);
 Route::get('/playlists/{id}', [PlaylistController::class, 'show']);
 

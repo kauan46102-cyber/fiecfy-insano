@@ -30,14 +30,7 @@ export default function Home() {
 
   const usuario = JSON.parse(localStorage.getItem('user') || 'null');
 
-  function aplicarMusicas(payload) {
-    setMusicas(payload.data);
-    setPagina(payload.meta.current_page);
-    setUltimaPagina(payload.meta.last_page);
-    setTotal(payload.meta.total);
-  }
-
-  async function carregarTudo() {
+  async function carregarCatalogo() {
     setCarregando(true);
     setErro(false);
 
@@ -48,8 +41,11 @@ export default function Home() {
       ]);
 
       setPlaylists(respostaPlaylists.data.data);
-      aplicarMusicas(respostaMusicas.data);
-    } catch {
+      setMusicas(respostaMusicas.data.data);
+      setPagina(respostaMusicas.data.meta.current_page);
+      setUltimaPagina(respostaMusicas.data.meta.last_page);
+      setTotal(respostaMusicas.data.meta.total);
+    } catch (e) {
       setErro(true);
       toast.error('Não foi possível carregar o catálogo.');
     } finally {
@@ -58,48 +54,57 @@ export default function Home() {
   }
 
   useEffect(() => {
-    carregarTudo();
+    carregarCatalogo();
   }, []);
 
-  async function buscarMusicas(novaPagina = 1, novaCategoria = categoria, novaBusca = busca) {
+  async function buscarMusicas(paginaPedida, termo, filtro) {
     setCarregandoMusicas(true);
 
     try {
       const resposta = await api.get('/songs', {
         params: {
-          page: novaPagina,
-          category: novaCategoria || undefined,
-          search: novaBusca.trim() || undefined,
+          page: paginaPedida,
+          search: termo || undefined,
+          category: filtro || undefined,
         },
       });
 
-      aplicarMusicas(resposta.data);
-    } catch {
+      setMusicas(resposta.data.data);
+      setPagina(resposta.data.meta.current_page);
+      setUltimaPagina(resposta.data.meta.last_page);
+      setTotal(resposta.data.meta.total);
+    } catch (e) {
       toast.error('Erro ao buscar músicas.');
     } finally {
       setCarregandoMusicas(false);
     }
   }
 
+  function buscar(paginaPedida) {
+    buscarMusicas(paginaPedida, busca.trim(), categoria);
+  }
+
   function enviarBusca(event) {
     event.preventDefault();
-    buscarMusicas(1, categoria, busca);
+    buscar(1);
   }
 
   function alternarCategoria(nome) {
-    const novaCategoria = categoria === nome ? '' : nome;
+    const escolhida = categoria === nome ? '' : nome;
 
-    setCategoria(novaCategoria);
-    buscarMusicas(1, novaCategoria, busca);
+    setCategoria(escolhida);
+    buscarMusicas(1, busca.trim(), escolhida);
   }
 
   function tocarPlaylist(playlist) {
-    if (!playlist.songs || playlist.songs.length === 0) {
+    const faixas = playlist.songs || [];
+
+    if (!faixas.length) {
       toast.info('Esta playlist ainda não possui músicas.');
       return;
     }
 
-    tocarMusica(playlist.songs[0], playlist.songs);
+    tocarMusica(faixas[0], faixas);
     toast.success(`Tocando "${playlist.name}"`);
   }
 
@@ -160,7 +165,7 @@ export default function Home() {
               <p className="text-sm text-slate-400 mt-2 mb-6">
                 Verifique se a API Laravel está rodando em http://127.0.0.1:8000
               </p>
-              <GlowButton onClick={carregarTudo}>
+              <GlowButton onClick={carregarCatalogo}>
                 <RefreshCw className="w-4 h-4" />
                 <span>Tentar novamente</span>
               </GlowButton>
@@ -258,7 +263,7 @@ export default function Home() {
                       <button
                         type="button"
                         disabled={pagina <= 1 || carregandoMusicas}
-                        onClick={() => buscarMusicas(pagina - 1)}
+                        onClick={() => buscar(pagina - 1)}
                         aria-label="Página anterior"
                         className="p-2 rounded-xl bg-[#1c1633] hover:bg-violet-600/30 disabled:opacity-40 text-slate-200 border border-violet-500/20 cursor-pointer"
                       >
@@ -272,7 +277,7 @@ export default function Home() {
                       <button
                         type="button"
                         disabled={pagina >= ultimaPagina || carregandoMusicas}
-                        onClick={() => buscarMusicas(pagina + 1)}
+                        onClick={() => buscar(pagina + 1)}
                         aria-label="Próxima página"
                         className="p-2 rounded-xl bg-[#1c1633] hover:bg-violet-600/30 disabled:opacity-40 text-slate-200 border border-violet-500/20 cursor-pointer"
                       >

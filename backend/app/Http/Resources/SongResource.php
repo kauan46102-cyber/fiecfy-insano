@@ -17,6 +17,7 @@ class SongResource extends JsonResource
             'duration' => $this->duration,
             'duration_formatted' => $this->duration_formatted,
             'audio_url' => $this->audio_url ? asset('storage/'.$this->audio_url) : null,
+            'stream_url' => $this->audio_url ? url('/api/songs/'.$this->id.'/audio') : null,
             'cover_url' => $this->cover_url ? asset('storage/'.$this->cover_url) : null,
             'category' => $this->category,
             'plays_count' => $this->plays_count,

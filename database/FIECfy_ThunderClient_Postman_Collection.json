@@ -169,7 +169,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"artist_id\": 1,\n  \"title\": \"Chainsaw Man\",\n  \"release_date\": \"2022-10-12\",\n  \"category\": \"Em alta\",\n  \"cover_url\": \"covers/capa_1.jpg\"\n}",
+              "raw": "{\n  \"artist_id\": 1,\n  \"title\": \"Chainsaw Man\",\n  \"release_date\": \"2022-10-12\",\n  \"category\": \"Em alta\",\n  \"cover_url\": \"covers/kick_back.jpg\"\n}",
               "options": { "raw": { "language": "json" } }
             },
             "url": "{{baseUrl}}/albums"
@@ -224,6 +224,14 @@
           }
         },
         {
+          "name": "Stream de audio (aceita Range)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "audio/mpeg" }],
+            "url": "{{baseUrl}}/songs/1/audio"
+          }
+        },
+        {
           "name": "Cadastrar musica (JSON com audio_url)",
           "request": {
             "method": "POST",
@@ -233,7 +241,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"artist_id\": 1,\n  \"album_id\": 1,\n  \"title\": \"KICK BACK\",\n  \"duration\": 90,\n  \"category\": \"Em alta\",\n  \"audio_url\": \"songs/kick_back.mp3\",\n  \"cover_url\": \"covers/capa_1.jpg\"\n}",
+              "raw": "{\n  \"artist_id\": 1,\n  \"album_id\": 1,\n  \"title\": \"KICK BACK\",\n  \"duration\": 90,\n  \"category\": \"Em alta\",\n  \"audio_url\": \"songs/kick_back.mp3\",\n  \"cover_url\": \"covers/kick_back.jpg\"\n}",
               "options": { "raw": { "language": "json" } }
             },
             "url": "{{baseUrl}}/songs"
