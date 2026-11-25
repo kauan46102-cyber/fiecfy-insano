@@ -3,11 +3,11 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Lock, Mail, Music2 } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '../services/api';
-import GlowButton from '../components/GlowButton';
-import AuthBackdrop from '../components/AuthBackdrop';
+import BotaoBrilhante from '../components/BotaoBrilhante';
+import FundoEntrada from '../components/FundoEntrada';
 
-export default function Login() {
-  const navigate = useNavigate();
+export default function Entrar() {
+  const navegar = useNavigate();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [carregando, setCarregando] = useState(false);
@@ -16,8 +16,8 @@ export default function Login() {
     return <Navigate to="/" replace />;
   }
 
-  async function entrar(event) {
-    event.preventDefault();
+  async function entrar(evento) {
+    evento.preventDefault();
     setCarregando(true);
 
     try {
@@ -27,9 +27,16 @@ export default function Login() {
       localStorage.setItem('user', JSON.stringify(resposta.data.user));
 
       toast.success('Login realizado com sucesso!');
-      navigate('/', { replace: true });
-    } catch (error) {
-      toast.error(error.response?.data?.message || error.response?.data?.error || 'E-mail ou senha incorretos.');
+      navegar('/', { replace: true });
+    } catch (erro) {
+      if (!erro.response) {
+        toast.error('Não foi possível conectar à API. Verifique se o php artisan serve está rodando.');
+        return;
+      }
+
+      toast.error(
+        erro.response?.data?.message || erro.response?.data?.error || 'E-mail ou senha incorretos.'
+      );
     } finally {
       setCarregando(false);
     }
@@ -37,7 +44,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden bg-[#0a0714]">
-      <AuthBackdrop />
+      <FundoEntrada />
 
       <div className="relative z-10 w-full max-w-[390px] rounded-[28px] bg-[#100d1c]/90 backdrop-blur-xl border border-violet-500/25 shadow-2xl shadow-black/80 p-7">
         <div className="flex items-center justify-center gap-2.5 mb-5">
@@ -52,9 +59,7 @@ export default function Login() {
 
         <div className="text-center mb-6">
           <h1 className="text-[22px] font-bold text-white">Entrar na sua conta</h1>
-          <p className="text-xs text-slate-300/80 mt-1">
-            Entre para ouvir suas músicas favoritas
-          </p>
+          <p className="text-xs text-slate-300/80 mt-1">Entre para ouvir suas músicas favoritas</p>
         </div>
 
         <form onSubmit={entrar} className="space-y-3.5">
@@ -64,7 +69,7 @@ export default function Login() {
               type="email"
               required
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(evento) => setEmail(evento.target.value)}
               placeholder="Email"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
@@ -76,15 +81,15 @@ export default function Login() {
               type="password"
               required
               value={senha}
-              onChange={(event) => setSenha(event.target.value)}
+              onChange={(evento) => setSenha(evento.target.value)}
               placeholder="Senha"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
           </div>
 
-          <GlowButton type="submit" disabled={carregando} className="w-full mt-2">
+          <BotaoBrilhante type="submit" disabled={carregando} className="w-full mt-2">
             {carregando ? 'Entrando...' : 'Entrar'}
-          </GlowButton>
+          </BotaoBrilhante>
         </form>
 
         <p className="text-center text-xs text-slate-300 mt-6">

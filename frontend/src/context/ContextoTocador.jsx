@@ -1,10 +1,10 @@
 import { createContext, useContext, useRef, useState } from 'react';
-import { resolveMediaUrl } from '../utils/formatters';
+import { resolverUrlMidia } from '../utils/formatadores';
 
-const PlayerContext = createContext(null);
+const ContextoTocador = createContext(null);
 
-export function PlayerProvider({ children }) {
-  const audioRef = useRef(null);
+export function ProvedorTocador({ children }) {
+  const referenciaAudio = useRef(null);
   const [musicaAtual, setMusicaAtual] = useState(null);
   const [fila, setFila] = useState([]);
   const [tocando, setTocando] = useState(false);
@@ -12,8 +12,8 @@ export function PlayerProvider({ children }) {
   const [duracao, setDuracao] = useState(0);
   const [volume, setVolume] = useState(0.8);
 
-  function darPlay() {
-    const audio = audioRef.current;
+  function iniciarReproducao() {
+    const audio = referenciaAudio.current;
     if (!audio) return;
 
     audio
@@ -23,11 +23,11 @@ export function PlayerProvider({ children }) {
   }
 
   function alternarPlay() {
-    const audio = audioRef.current;
+    const audio = referenciaAudio.current;
     if (!audio || !musicaAtual) return;
 
     if (audio.paused) {
-      darPlay();
+      iniciarReproducao();
       return;
     }
 
@@ -36,7 +36,7 @@ export function PlayerProvider({ children }) {
   }
 
   function tocarMusica(musica, lista) {
-    const audio = audioRef.current;
+    const audio = referenciaAudio.current;
     if (!audio || !musica) return;
 
     if (lista && lista.length) {
@@ -52,9 +52,9 @@ export function PlayerProvider({ children }) {
     setTempoAtual(0);
     setDuracao(musica.duration || 0);
 
-    audio.src = resolveMediaUrl(musica.stream_url || musica.audio_url);
+    audio.src = resolverUrlMidia(musica.stream_url || musica.audio_url);
     audio.volume = volume;
-    darPlay();
+    iniciarReproducao();
   }
 
   function proximaMusica() {
@@ -76,21 +76,21 @@ export function PlayerProvider({ children }) {
   }
 
   function alterarTempo(valor) {
-    if (!audioRef.current) return;
+    if (!referenciaAudio.current) return;
 
-    audioRef.current.currentTime = valor;
+    referenciaAudio.current.currentTime = valor;
     setTempoAtual(valor);
   }
 
   function alterarVolume(valor) {
     setVolume(valor);
 
-    if (audioRef.current) {
-      audioRef.current.volume = valor;
+    if (referenciaAudio.current) {
+      referenciaAudio.current.volume = valor;
     }
   }
 
-  function terminou() {
+  function aoTerminar() {
     if (fila.length) {
       proximaMusica();
       return;
@@ -100,7 +100,7 @@ export function PlayerProvider({ children }) {
   }
 
   return (
-    <PlayerContext.Provider
+    <ContextoTocador.Provider
       value={{
         fila,
         musicaAtual,
@@ -118,15 +118,15 @@ export function PlayerProvider({ children }) {
     >
       {children}
       <audio
-        ref={audioRef}
-        onTimeUpdate={(event) => setTempoAtual(event.target.currentTime)}
-        onLoadedMetadata={(event) => setDuracao(event.target.duration)}
-        onEnded={terminou}
+        ref={referenciaAudio}
+        onTimeUpdate={(evento) => setTempoAtual(evento.target.currentTime)}
+        onLoadedMetadata={(evento) => setDuracao(evento.target.duration)}
+        onEnded={aoTerminar}
       />
-    </PlayerContext.Provider>
+    </ContextoTocador.Provider>
   );
 }
 
-export function usePlayer() {
-  return useContext(PlayerContext);
+export function useTocador() {
+  return useContext(ContextoTocador);
 }

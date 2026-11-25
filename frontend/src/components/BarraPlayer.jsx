@@ -1,8 +1,8 @@
 import { Music2, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
-import { usePlayer } from '../context/PlayerContext';
-import { formatDuration, resolveMediaUrl } from '../utils/formatters';
+import { useTocador } from '../context/ContextoTocador';
+import { formatarDuracao, resolverUrlMidia } from '../utils/formatadores';
 
-export default function PlayerBar() {
+export default function BarraPlayer() {
   const {
     musicaAtual,
     tocando,
@@ -14,9 +14,9 @@ export default function PlayerBar() {
     musicaAnterior,
     alterarTempo,
     alterarVolume,
-  } = usePlayer();
+  } = useTocador();
 
-  const capa = resolveMediaUrl(musicaAtual?.cover_url || musicaAtual?.album?.cover_url);
+  const capa = resolverUrlMidia(musicaAtual?.cover_url || musicaAtual?.album?.cover_url);
   const total = duracao || musicaAtual?.duration || 0;
 
   return (
@@ -28,8 +28,8 @@ export default function PlayerBar() {
               key={musicaAtual?.id}
               src={capa}
               alt={musicaAtual?.title}
-              onError={(event) => {
-                event.currentTarget.style.display = 'none';
+              onError={(evento) => {
+                evento.currentTarget.style.display = 'none';
               }}
               className="w-full h-full object-cover"
             />
@@ -43,7 +43,7 @@ export default function PlayerBar() {
             {musicaAtual?.title || 'Selecione uma música'}
           </p>
           <p className="text-xs text-slate-400 truncate">
-            {musicaAtual?.artist?.name || 'FIECfy Player'}
+            {musicaAtual?.artist?.name || 'FIECfy'}
           </p>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function PlayerBar() {
 
         <div className="hidden sm:flex items-center gap-2.5 w-full mt-1.5">
           <span className="text-[11px] font-mono text-slate-400 w-10 text-right">
-            {formatDuration(tempoAtual)}
+            {formatarDuracao(tempoAtual)}
           </span>
 
           <input
@@ -93,13 +93,13 @@ export default function PlayerBar() {
             max={total || 0}
             step={1}
             value={Math.min(tempoAtual, total)}
-            onChange={(event) => alterarTempo(Number(event.target.value))}
+            onChange={(evento) => alterarTempo(Number(evento.target.value))}
             aria-label="Progresso da música"
             className="flex-1 accent-violet-500 cursor-pointer"
           />
 
           <span className="text-[11px] font-mono text-slate-400 w-10">
-            {formatDuration(total)}
+            {formatarDuracao(total)}
           </span>
         </div>
       </div>
@@ -113,7 +113,7 @@ export default function PlayerBar() {
           max={1}
           step={0.05}
           value={volume}
-          onChange={(event) => alterarVolume(Number(event.target.value))}
+          onChange={(evento) => alterarVolume(Number(evento.target.value))}
           aria-label="Volume"
           className="w-24 accent-violet-500 cursor-pointer"
         />

@@ -2,19 +2,19 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Menu, Music2, Play, RefreshCw, Search, WifiOff } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '../services/api';
-import { usePlayer } from '../context/PlayerContext';
-import Sidebar from '../components/Sidebar';
-import PlaylistCard from '../components/PlaylistCard';
-import CategoryCard from '../components/CategoryCard';
-import SongRow from '../components/SongRow';
-import GlowButton from '../components/GlowButton';
-import PlayerBar from '../components/PlayerBar';
-import { HomeSkeleton, SongRowSkeleton } from '../components/SkeletonCard';
+import { useTocador } from '../context/ContextoTocador';
+import MenuLateral from '../components/MenuLateral';
+import CartaoPlaylist from '../components/CartaoPlaylist';
+import CartaoCategoria from '../components/CartaoCategoria';
+import LinhaMusica from '../components/LinhaMusica';
+import BotaoBrilhante from '../components/BotaoBrilhante';
+import BarraPlayer from '../components/BarraPlayer';
+import { EsqueletoInicio, EsqueletoLinha } from '../components/CartaoCarregando';
 
 const CATEGORIAS = ['Em alta', 'Músicas', 'Jogos'];
 
-export default function Home() {
-  const { musicaAtual, tocando, tocarMusica } = usePlayer();
+export default function Inicio() {
+  const { musicaAtual, tocando, tocarMusica } = useTocador();
 
   const [playlists, setPlaylists] = useState([]);
   const [musicas, setMusicas] = useState([]);
@@ -84,8 +84,8 @@ export default function Home() {
     buscarMusicas(paginaPedida, busca.trim(), categoria);
   }
 
-  function enviarBusca(event) {
-    event.preventDefault();
+  function enviarBusca(evento) {
+    evento.preventDefault();
     buscar(1);
   }
 
@@ -110,7 +110,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex bg-[#0b0914] text-white">
-      <Sidebar
+      <MenuLateral
         playlists={playlists}
         aoTocar={tocarPlaylist}
         aberto={menuAberto}
@@ -134,7 +134,7 @@ export default function Home() {
               <input
                 type="text"
                 value={busca}
-                onChange={(event) => setBusca(event.target.value)}
+                onChange={(evento) => setBusca(evento.target.value)}
                 placeholder="Buscar músicas ou artistas..."
                 className="w-full pl-11 pr-4 py-2 rounded-full bg-[#171425] text-sm text-white placeholder-slate-400 border border-white/[0.06] focus:border-violet-500/50 focus:outline-none"
               />
@@ -142,9 +142,12 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden sm:block text-xs font-medium text-slate-300">
-              {usuario?.name || 'Ouvinte'}
-            </span>
+            <div className="hidden sm:flex flex-col items-end leading-tight">
+              <span className="text-xs font-semibold text-white truncate max-w-[140px]">
+                {usuario?.name || 'Ouvinte'}
+              </span>
+              <span className="text-[10px] text-slate-400">Ouvinte FIECfy</span>
+            </div>
             <img
               src="/assets/avatar_anime.jpg"
               alt="Avatar"
@@ -153,9 +156,9 @@ export default function Home() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto space-y-7">
+        <main className="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto space-y-8">
           {carregando ? (
-            <HomeSkeleton />
+            <EsqueletoInicio />
           ) : erro ? (
             <div className="rounded-3xl bg-[#161228] border border-violet-500/20 p-10 text-center max-w-lg mx-auto mt-10">
               <div className="w-14 h-14 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto mb-4">
@@ -165,14 +168,14 @@ export default function Home() {
               <p className="text-sm text-slate-400 mt-2 mb-6">
                 Verifique se a API Laravel está rodando em http://127.0.0.1:8000
               </p>
-              <GlowButton onClick={carregarCatalogo}>
+              <BotaoBrilhante onClick={carregarCatalogo}>
                 <RefreshCw className="w-4 h-4" />
                 <span>Tentar novamente</span>
-              </GlowButton>
+              </BotaoBrilhante>
             </div>
           ) : (
             <>
-              <section className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-[#150d29] min-h-[210px] p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-violet-950/50">
+              <section className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-[#150d29] min-h-[230px] p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-violet-950/50">
                 <div className="absolute inset-y-0 right-0 w-full sm:w-3/5 pointer-events-none">
                   <img
                     src="/assets/hero_gojo_right.jpg"
@@ -196,20 +199,28 @@ export default function Home() {
                   </h1>
                   <p className="text-sm text-slate-200/90 mt-2.5">Sua música, do seu jeito.</p>
 
-                  <div className="mt-5">
-                    <GlowButton onClick={() => musicas[0] && tocarMusica(musicas[0], musicas)}>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <BotaoBrilhante onClick={() => musicas[0] && tocarMusica(musicas[0], musicas)}>
                       <Play className="w-4 h-4 fill-white" />
                       <span>Ouvir agora</span>
-                    </GlowButton>
+                    </BotaoBrilhante>
+
+                    <span className="text-xs text-slate-300/80">
+                      {total} faixas • {playlists.length} playlists
+                    </span>
                   </div>
                 </div>
               </section>
 
               <section>
-                <h2 className="text-lg md:text-xl font-bold text-white mb-3.5">Feito para você</h2>
+                <div className="flex items-end justify-between mb-3.5">
+                  <h2 className="text-lg md:text-xl font-bold text-white">Feito para você</h2>
+                  <span className="text-xs text-slate-400">{playlists.length} playlists</span>
+                </div>
+
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {playlists.map((playlist) => (
-                    <PlaylistCard
+                    <CartaoPlaylist
                       key={playlist.id}
                       playlist={playlist}
                       tocandoAgora={
@@ -237,7 +248,7 @@ export default function Home() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {CATEGORIAS.map((nome) => (
-                    <CategoryCard
+                    <CartaoCategoria
                       key={nome}
                       nome={nome}
                       ativo={categoria === nome}
@@ -297,7 +308,7 @@ export default function Home() {
                 {carregandoMusicas ? (
                   <div className="space-y-2">
                     {[1, 2, 3, 4].map((n) => (
-                      <SongRowSkeleton key={n} />
+                      <EsqueletoLinha key={n} />
                     ))}
                   </div>
                 ) : musicas.length === 0 ? (
@@ -308,7 +319,7 @@ export default function Home() {
                 ) : (
                   <div className="space-y-1">
                     {musicas.map((musica, indice) => (
-                      <SongRow
+                      <LinhaMusica
                         key={musica.id}
                         musica={musica}
                         indice={(pagina - 1) * 15 + indice}
@@ -323,7 +334,7 @@ export default function Home() {
         </main>
       </div>
 
-      <PlayerBar />
+      <BarraPlayer />
     </div>
   );
 }

@@ -1,14 +1,14 @@
 import { Music2, Pause, Play } from 'lucide-react';
-import { usePlayer } from '../context/PlayerContext';
-import { formatDateBR, formatDuration, resolveMediaUrl } from '../utils/formatters';
+import { useTocador } from '../context/ContextoTocador';
+import { formatarData, formatarDuracao, resolverUrlMidia } from '../utils/formatadores';
 
-export default function SongRow({ musica, indice, lista }) {
-  const { musicaAtual, tocando, tocarMusica } = usePlayer();
+export default function LinhaMusica({ musica, indice, lista }) {
+  const { musicaAtual, tocando, tocarMusica } = useTocador();
 
   const atual = musicaAtual?.id === musica.id;
-  const capa = resolveMediaUrl(musica.cover_url || musica.album?.cover_url);
-  const duracao = musica.duration_formatted || formatDuration(musica.duration);
-  const lancamento = musica.released_at_br || formatDateBR(musica.released_at);
+  const capa = resolverUrlMidia(musica.cover_url || musica.album?.cover_url);
+  const duracao = musica.duration_formatted || formatarDuracao(musica.duration);
+  const lancamento = musica.released_at_br || formatarData(musica.released_at);
 
   return (
     <div
@@ -33,9 +33,14 @@ export default function SongRow({ musica, indice, lista }) {
           )}
         </div>
 
-        <div className="w-11 h-11 rounded-lg overflow-hidden bg-violet-950/80 shrink-0">
+        <div className="w-11 h-11 rounded-lg overflow-hidden bg-violet-950/80 shrink-0 border border-white/5">
           {capa ? (
-            <img src={capa} alt={musica.title} className="w-full h-full object-cover" />
+            <img
+              src={capa}
+              alt={musica.title}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-violet-400">
               <Music2 className="w-5 h-5" />
@@ -45,8 +50,8 @@ export default function SongRow({ musica, indice, lista }) {
 
         <div className="min-w-0 flex-1">
           <p
-            className={`text-sm font-medium truncate ${
-              atual ? 'text-violet-300 font-semibold' : 'text-white'
+            className={`text-sm truncate ${
+              atual ? 'text-violet-300 font-semibold' : 'text-white font-medium'
             }`}
           >
             {musica.title}

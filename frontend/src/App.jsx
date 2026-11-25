@@ -1,31 +1,31 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { PlayerProvider } from './context/PlayerContext';
-import ProtectedRoute from './components/ProtectedRoute';
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
+import { ProvedorTocador } from './context/ContextoTocador';
+import RotaProtegida from './components/RotaProtegida';
+import Inicio from './pages/Inicio';
+import Entrar from './pages/Entrar';
+import Cadastrar from './pages/Cadastrar';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <PlayerProvider>
+      <ProvedorTocador>
         <Toaster richColors position="top-right" theme="dark" />
 
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Entrar />} />
+          <Route path="/register" element={<Cadastrar />} />
           <Route
             path="/"
             element={
-              <ProtectedRoute>
-                <Home />
-              </ProtectedRoute>
+              <RotaProtegida>
+                <Inicio />
+              </RotaProtegida>
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </PlayerProvider>
+      </ProvedorTocador>
     </BrowserRouter>
   );
 }

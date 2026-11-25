@@ -1,19 +1,21 @@
 import { ListMusic, Pause, Play } from 'lucide-react';
-import { resolveMediaUrl } from '../utils/formatters';
+import { resolverUrlMidia } from '../utils/formatadores';
 
-export default function PlaylistCard({ playlist, aoTocar, tocandoAgora = false }) {
-  const capa = resolveMediaUrl(playlist.cover_url);
+export default function CartaoPlaylist({ playlist, aoTocar, tocandoAgora = false }) {
+  const capa = resolverUrlMidia(playlist.cover_url);
+  const totalFaixas = playlist.songs?.length || 0;
 
   return (
     <div
       onClick={() => aoTocar(playlist)}
-      className="group relative aspect-[4/3.6] rounded-2xl overflow-hidden bg-[#161228] border border-white/[0.08] hover:border-violet-400/50 shadow-xl shadow-black/40 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+      className="group relative aspect-[4/3.4] rounded-2xl overflow-hidden bg-[#161228] border border-white/[0.08] hover:border-violet-400/60 shadow-xl shadow-black/40 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
     >
       {capa ? (
         <img
           src={capa}
           alt={playlist.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-violet-900/60 to-indigo-950 text-violet-300/60">
@@ -21,7 +23,7 @@ export default function PlaylistCard({ playlist, aoTocar, tocandoAgora = false }
         </div>
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0814] via-[#0b0814]/45 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0814] via-[#0b0814]/40 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 p-3.5 flex items-end justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -29,14 +31,14 @@ export default function PlaylistCard({ playlist, aoTocar, tocandoAgora = false }
             {playlist.name}
           </h3>
           <p className="text-[11px] text-slate-300/85 truncate mt-0.5">
-            {playlist.description || 'Playlist • FIECfy'}
+            {totalFaixas > 0 ? `${totalFaixas} faixas` : playlist.description || 'Playlist FIECfy'}
           </p>
         </div>
 
         <button
           type="button"
           aria-label={`Tocar ${playlist.name}`}
-          className="w-9 h-9 rounded-full bg-[#e9d5ff] hover:bg-white text-[#120e21] flex items-center justify-center shadow-lg shrink-0 transition-transform group-hover:scale-110 cursor-pointer"
+          className="w-10 h-10 rounded-full bg-[#e9d5ff] hover:bg-white text-[#120e21] flex items-center justify-center shadow-lg shrink-0 transition-transform group-hover:scale-110 cursor-pointer"
         >
           {tocandoAgora ? (
             <Pause className="w-4 h-4 fill-current" />

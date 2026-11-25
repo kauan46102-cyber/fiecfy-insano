@@ -3,19 +3,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Mail, Music2, User } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '../services/api';
-import GlowButton from '../components/GlowButton';
-import AuthBackdrop from '../components/AuthBackdrop';
+import BotaoBrilhante from '../components/BotaoBrilhante';
+import FundoEntrada from '../components/FundoEntrada';
 
-export default function Register() {
-  const navigate = useNavigate();
+export default function Cadastrar() {
+  const navegar = useNavigate();
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmacao, setConfirmacao] = useState('');
   const [carregando, setCarregando] = useState(false);
 
-  async function cadastrar(event) {
-    event.preventDefault();
+  async function cadastrar(evento) {
+    evento.preventDefault();
 
     if (senha !== confirmacao) {
       toast.error('As senhas não coincidem.');
@@ -36,17 +36,22 @@ export default function Register() {
       localStorage.setItem('user', JSON.stringify(resposta.data.user));
 
       toast.success('Conta criada com sucesso!');
-      navigate('/', { replace: true });
-    } catch (error) {
-      if (!error.response) {
+      navegar('/', { replace: true });
+    } catch (erro) {
+      if (!erro.response) {
         toast.error('Não foi possível conectar à API. Verifique se o php artisan serve está rodando.');
         return;
       }
 
-      const erros = error.response?.data?.errors;
+      const erros = erro.response?.data?.errors;
       const primeiroErro = erros ? Object.values(erros)[0]?.[0] : null;
 
-      toast.error(primeiroErro || error.response?.data?.error || error.response?.data?.message || 'Erro ao criar conta.');
+      toast.error(
+        primeiroErro ||
+          erro.response?.data?.error ||
+          erro.response?.data?.message ||
+          'Erro ao criar conta.'
+      );
     } finally {
       setCarregando(false);
     }
@@ -54,7 +59,7 @@ export default function Register() {
 
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden bg-[#0a0714]">
-      <AuthBackdrop />
+      <FundoEntrada />
 
       <div className="relative z-10 w-full max-w-[390px] rounded-[28px] bg-[#100d1c]/90 backdrop-blur-xl border border-violet-500/25 shadow-2xl shadow-black/80 p-7">
         <div className="flex items-center justify-center gap-2.5 mb-5">
@@ -81,7 +86,7 @@ export default function Register() {
               type="text"
               required
               value={nome}
-              onChange={(event) => setNome(event.target.value)}
+              onChange={(evento) => setNome(evento.target.value)}
               placeholder="Nome completo"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
@@ -93,7 +98,7 @@ export default function Register() {
               type="email"
               required
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(evento) => setEmail(evento.target.value)}
               placeholder="Email"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
@@ -106,7 +111,7 @@ export default function Register() {
               required
               minLength={6}
               value={senha}
-              onChange={(event) => setSenha(event.target.value)}
+              onChange={(evento) => setSenha(evento.target.value)}
               placeholder="Senha (mínimo 6 caracteres)"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
@@ -119,15 +124,15 @@ export default function Register() {
               required
               minLength={6}
               value={confirmacao}
-              onChange={(event) => setConfirmacao(event.target.value)}
+              onChange={(evento) => setConfirmacao(evento.target.value)}
               placeholder="Confirmar senha"
               className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#1a162b] border border-white/10 focus:border-violet-400 text-sm text-white placeholder-slate-400 focus:outline-none"
             />
           </div>
 
-          <GlowButton type="submit" disabled={carregando} className="w-full mt-2">
+          <BotaoBrilhante type="submit" disabled={carregando} className="w-full mt-2">
             {carregando ? 'Cadastrando...' : 'Cadastrar'}
-          </GlowButton>
+          </BotaoBrilhante>
         </form>
 
         <p className="text-center text-xs text-slate-300 mt-6">

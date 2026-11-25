@@ -1,4 +1,4 @@
-export default function AuthBackdrop() {
+export default function FundoEntrada() {
   return (
     <>
       <div

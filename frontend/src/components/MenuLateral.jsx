@@ -1,16 +1,16 @@
 import { Home, ListMusic, LogOut, Music2, X } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { resolveMediaUrl } from '../utils/formatters';
+import { resolverUrlMidia } from '../utils/formatadores';
 
-export default function Sidebar({ playlists = [], aoTocar, aberto, aoFechar }) {
-  const navigate = useNavigate();
+export default function MenuLateral({ playlists = [], aoTocar, aberto, aoFechar }) {
+  const navegar = useNavigate();
 
   function sair() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     toast.success('Você saiu da conta.');
-    navigate('/login');
+    navegar('/login');
   }
 
   return (
@@ -20,7 +20,7 @@ export default function Sidebar({ playlists = [], aoTocar, aberto, aoFechar }) {
       )}
 
       <aside
-        className={`fixed md:static inset-y-0 left-0 z-50 w-60 lg:w-64 shrink-0 bg-[#0c0916] border-r border-white/[0.07] flex flex-col justify-between transition-transform duration-300 ${
+        className={`fixed md:sticky md:top-0 md:h-screen inset-y-0 left-0 z-50 w-60 lg:w-64 shrink-0 bg-[#0c0916] border-r border-white/[0.07] flex flex-col justify-between transition-transform duration-300 ${
           aberto ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
@@ -80,8 +80,9 @@ export default function Sidebar({ playlists = [], aoTocar, aberto, aoFechar }) {
                 >
                   {playlist.cover_url ? (
                     <img
-                      src={resolveMediaUrl(playlist.cover_url)}
+                      src={resolverUrlMidia(playlist.cover_url)}
                       alt={playlist.name}
+                      loading="lazy"
                       className="w-9 h-9 rounded-lg object-cover shrink-0 border border-white/10"
                     />
                   ) : (
@@ -108,7 +109,8 @@ export default function Sidebar({ playlists = [], aoTocar, aberto, aoFechar }) {
         <div className="relative h-24 w-full overflow-hidden hidden md:block shrink-0">
           <img
             src="/assets/sidebar_bottom_anime.jpg"
-            alt="Anime Night"
+            alt="Noite anime"
+            loading="lazy"
             className="w-full h-full object-cover opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c0916]/60 via-transparent to-[#0c0916]" />

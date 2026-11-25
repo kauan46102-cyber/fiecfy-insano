@@ -139,13 +139,8 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        Artist::factory()->count(4)->create()->each(function (Artist $artist) {
-            $album = Album::factory()->create(['artist_id' => $artist->id]);
-
-            Song::factory()->count(3)->create([
-                'artist_id' => $artist->id,
-                'album_id' => $album->id,
-            ]);
+        Artist::factory()->count(3)->create()->each(function (Artist $artist) {
+            Album::factory()->create(['artist_id' => $artist->id]);
         });
     }
 }
