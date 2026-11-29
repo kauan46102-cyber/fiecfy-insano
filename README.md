@@ -27,7 +27,7 @@ Usuário criado pelo seeder: `aluno@fiecfy.com` / `12345678`.
 
 O `storage:link` é obrigatório: as capas e os MP3 ficam em `storage/app/public` e são servidos por `/storage/...`.
 
-O player usa `GET /api/songs/{id}/audio`, que responde com `206 Partial Content` e aceita Range. Sem isso a barra de progresso não avança no `php artisan serve`.
+O player usa `GET /api/musicas/{id}/audio`, que responde com `206 Partial Content` e aceita Range. Sem isso a barra de progresso não avança no `php artisan serve`.
 
 ## 2. Front-end (React + Vite + Tailwind)
 
@@ -40,7 +40,41 @@ npm run dev
 
 Site em `http://localhost:5173`.
 
-## 3. Conteúdo do catálogo
+## 3. Endpoints
+
+| Método | Rota | Autenticação |
+| --- | --- | --- |
+| GET | `/api/saude` | pública |
+| POST | `/api/cadastrar` | pública |
+| POST | `/api/entrar` | pública |
+| GET | `/api/eu` | Bearer |
+| POST | `/api/sair` | Bearer |
+| GET | `/api/artistas` | pública |
+| GET | `/api/artistas/{id}` | pública |
+| POST/PUT/DELETE | `/api/artistas` | Bearer |
+| GET | `/api/albums` | pública |
+| GET | `/api/albums/{id}` | pública |
+| POST/PUT/DELETE | `/api/albums` | Bearer |
+| GET | `/api/musicas` | pública |
+| GET | `/api/musicas/{id}` | pública |
+| GET | `/api/musicas/{id}/audio` | pública |
+| POST/PUT/DELETE | `/api/musicas` | Bearer |
+| GET | `/api/playlists` | pública |
+| GET | `/api/playlists/{id}` | pública |
+| POST/PUT/DELETE | `/api/playlists` | Bearer |
+| POST | `/api/playlists/{id}/restaurar` | Bearer |
+| DELETE | `/api/playlists/{id}/definitivo` | Bearer |
+| POST | `/api/playlists/{id}/musicas` | Bearer |
+| DELETE | `/api/playlists/{id}/musicas/{musicaId}` | Bearer |
+| POST | `/api/enviar-arquivo` | Bearer |
+
+Listagens aceitam `busca`, `categoria` e `page`, e devolvem `dados` com `meta` (`total`, `por_pagina`, `pagina_atual`, `ultima_pagina`).
+
+## 4. Tabelas
+
+`usuarios`, `artistas`, `albums`, `musicas`, `playlists`, `playlist_musica` e `tokens_acesso`. As colunas de data usam `criado_em`, `atualizado_em` e `excluido_em`.
+
+## 5. Conteúdo do catálogo
 
 As 5 faixas em `backend/storage/app/public/songs/`:
 
@@ -52,28 +86,13 @@ As 5 faixas em `backend/storage/app/public/songs/`:
 | `naruto_shippuden_op1.mp3` | Hero's Come Back!! | nobodyknows+ |
 | `cruel_angels_thesis.mp3` | A Cruel Angel's Thesis | Yoko Takahashi |
 
-Cada capa tem o mesmo nome do MP3 e fica em `backend/storage/app/public/covers/`: `kick_back.jpg`, `chouzetsu_dynamic.jpg`, `gurenge.jpg`, `naruto_shippuden_op1.jpg` e `cruel_angels_thesis.jpg`. As capas de playlist são `cover_anime.jpg`, `cover_descobertas.jpg`, `cover_lofi.jpg` e `cover_top50.jpg`.
+Cada MP3 tem a capa do mesmo anime em `backend/storage/app/public/covers/`, com o mesmo nome do áudio. As capas de playlist são `cover_anime.jpg`, `cover_descobertas.jpg`, `cover_lofi.jpg` e `cover_top50.jpg`.
 
-## 4. Collection da API
+## 6. Collection da API
 
-`database/FIECfy_ThunderClient_Postman_Collection.json` — importe no Thunder Client ou Postman, rode o Login e preencha a variável `token`.
+`database/FIECfy_ThunderClient_Postman_Collection.json` — importe no Thunder Client ou Postman, rode o `Entrar` e preencha a variável `token` com o valor devolvido.
 
-## 5. E-mail de boas-vindas (Mailtrap)
-
-Crie uma caixa em mailtrap.io, abra a aba SMTP Settings e copie usuário e senha para o `backend/.env`:
-
-```
-MAIL_MAILER=smtp
-MAIL_HOST=sandbox.smtp.mailtrap.io
-MAIL_PORT=2525
-MAIL_USERNAME=seu_usuario
-MAIL_PASSWORD=sua_senha
-MAIL_ENCRYPTION=tls
-```
-
-Depois rode `php artisan config:clear` e cadastre um usuário. O e-mail aparece na caixa do Mailtrap. Com `MAIL_MAILER=log` ele só é gravado em `storage/logs/laravel.log`.
-
-## 6. Deploy
+## 7. Deploy
 
 **API no Railway:** novo projeto com um banco MySQL e um serviço ligado ao repositório, com Root Directory `backend`. Variáveis do serviço:
 

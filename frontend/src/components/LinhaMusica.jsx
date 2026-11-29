@@ -6,9 +6,9 @@ export default function LinhaMusica({ musica, indice, lista }) {
   const { musicaAtual, tocando, tocarMusica } = useTocador();
 
   const atual = musicaAtual?.id === musica.id;
-  const capa = resolverUrlMidia(musica.cover_url || musica.album?.cover_url);
-  const duracao = musica.duration_formatted || formatarDuracao(musica.duration);
-  const lancamento = musica.released_at_br || formatarData(musica.released_at);
+  const capa = resolverUrlMidia(musica.url_capa || musica.album?.url_capa);
+  const duracao = musica.duracao_formatada || formatarDuracao(musica.duracao);
+  const lancamento = musica.lancamento_br || formatarData(musica.lancamento);
 
   return (
     <div
@@ -37,7 +37,7 @@ export default function LinhaMusica({ musica, indice, lista }) {
           {capa ? (
             <img
               src={capa}
-              alt={musica.title}
+              alt={musica.titulo}
               loading="lazy"
               className="w-full h-full object-cover"
             />
@@ -54,17 +54,17 @@ export default function LinhaMusica({ musica, indice, lista }) {
               atual ? 'text-violet-300 font-semibold' : 'text-white font-medium'
             }`}
           >
-            {musica.title}
+            {musica.titulo}
           </p>
           <p className="text-xs text-slate-400 truncate">
-            {musica.artist?.name || 'Artista desconhecido'}
-            {musica.category ? ` • ${musica.category}` : ''}
+            {musica.artista?.nome || 'Artista desconhecido'}
+            {musica.categoria ? ` • ${musica.categoria}` : ''}
           </p>
         </div>
       </div>
 
       <div className="hidden md:block w-44 truncate text-xs text-slate-400">
-        {musica.album?.title || 'Single'}
+        {musica.album?.titulo || 'Single'}
       </div>
       <div className="hidden lg:block w-28 text-xs text-slate-500">{lancamento}</div>
       <div className="w-14 text-right text-xs font-mono text-slate-400">{duracao}</div>

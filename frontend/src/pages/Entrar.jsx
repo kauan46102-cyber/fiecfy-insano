@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Lock, Mail, Music2 } from 'lucide-react';
 import { toast } from 'sonner';
-import api from '../services/api';
+import api from '../servicos/api';
 import BotaoBrilhante from '../components/BotaoBrilhante';
 import FundoEntrada from '../components/FundoEntrada';
 
@@ -21,10 +21,10 @@ export default function Entrar() {
     setCarregando(true);
 
     try {
-      const resposta = await api.post('/login', { email, password: senha });
+      const resposta = await api.post('/entrar', { email, senha });
 
       localStorage.setItem('token', resposta.data.token);
-      localStorage.setItem('user', JSON.stringify(resposta.data.user));
+      localStorage.setItem('user', JSON.stringify(resposta.data.usuario));
 
       toast.success('Login realizado com sucesso!');
       navegar('/', { replace: true });
@@ -34,9 +34,7 @@ export default function Entrar() {
         return;
       }
 
-      toast.error(
-        erro.response?.data?.message || erro.response?.data?.error || 'E-mail ou senha incorretos.'
-      );
+      toast.error(erro.response?.data?.erro || 'E-mail ou senha incorretos.');
     } finally {
       setCarregando(false);
     }

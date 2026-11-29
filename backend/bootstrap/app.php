@@ -23,51 +23,51 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson()
+            fn (Request $requisicao) => $requisicao->is('api/*') || $requisicao->expectsJson()
         );
 
-        $exceptions->render(function (AuthenticationException $e, Request $request) {
-            if ($request->is('api/*')) {
+        $exceptions->render(function (AuthenticationException $e, Request $requisicao) {
+            if ($requisicao->is('api/*')) {
                 return response()->json([
-                    'success' => false,
-                    'error' => 'Não autenticado. Token Bearer ausente ou inválido.',
-                    'code' => 401,
+                    'sucesso' => false,
+                    'erro' => 'Não autenticado. Token Bearer ausente ou inválido.',
+                    'codigo' => 401,
                 ], 401);
             }
         });
 
-        $exceptions->render(function (ValidationException $e, Request $request) {
-            if ($request->is('api/*')) {
+        $exceptions->render(function (ValidationException $e, Request $requisicao) {
+            if ($requisicao->is('api/*')) {
                 return response()->json([
-                    'success' => false,
-                    'error' => 'Erro de validação nos dados enviados.',
-                    'errors' => $e->errors(),
-                    'code' => 422,
+                    'sucesso' => false,
+                    'erro' => 'Erro de validação nos dados enviados.',
+                    'erros' => $e->errors(),
+                    'codigo' => 422,
                 ], 422);
             }
         });
 
-        $exceptions->render(function (ModelNotFoundException|NotFoundHttpException $e, Request $request) {
-            if ($request->is('api/*')) {
+        $exceptions->render(function (ModelNotFoundException|NotFoundHttpException $e, Request $requisicao) {
+            if ($requisicao->is('api/*')) {
                 return response()->json([
-                    'success' => false,
-                    'error' => 'Recurso ou rota não encontrada.',
-                    'code' => 404,
+                    'sucesso' => false,
+                    'erro' => 'Recurso ou rota não encontrada.',
+                    'codigo' => 404,
                 ], 404);
             }
         });
 
-        $exceptions->render(function (Throwable $e, Request $request) {
-            if (! $request->is('api/*')) {
+        $exceptions->render(function (Throwable $e, Request $requisicao) {
+            if (! $requisicao->is('api/*')) {
                 return null;
             }
 
             $status = $e instanceof HttpExceptionInterface ? $e->getStatusCode() : 500;
 
             return response()->json([
-                'success' => false,
-                'error' => config('app.debug') ? $e->getMessage() : 'Erro interno do servidor.',
-                'code' => $status,
+                'sucesso' => false,
+                'erro' => config('app.debug') ? $e->getMessage() : 'Erro interno do servidor.',
+                'codigo' => $status,
             ], $status);
         });
     })->create();

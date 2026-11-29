@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Mail, Music2, User } from 'lucide-react';
 import { toast } from 'sonner';
-import api from '../services/api';
+import api from '../servicos/api';
 import BotaoBrilhante from '../components/BotaoBrilhante';
 import FundoEntrada from '../components/FundoEntrada';
 
@@ -25,15 +25,15 @@ export default function Cadastrar() {
     setCarregando(true);
 
     try {
-      const resposta = await api.post('/register', {
-        name: nome,
+      const resposta = await api.post('/cadastrar', {
+        nome,
         email,
-        password: senha,
-        password_confirmation: confirmacao,
+        senha,
+        senha_confirmation: confirmacao,
       });
 
       localStorage.setItem('token', resposta.data.token);
-      localStorage.setItem('user', JSON.stringify(resposta.data.user));
+      localStorage.setItem('user', JSON.stringify(resposta.data.usuario));
 
       toast.success('Conta criada com sucesso!');
       navegar('/', { replace: true });
@@ -43,15 +43,10 @@ export default function Cadastrar() {
         return;
       }
 
-      const erros = erro.response?.data?.errors;
+      const erros = erro.response?.data?.erros;
       const primeiroErro = erros ? Object.values(erros)[0]?.[0] : null;
 
-      toast.error(
-        primeiroErro ||
-          erro.response?.data?.error ||
-          erro.response?.data?.message ||
-          'Erro ao criar conta.'
-      );
+      toast.error(primeiroErro || erro.response?.data?.erro || 'Erro ao criar conta.');
     } finally {
       setCarregando(false);
     }

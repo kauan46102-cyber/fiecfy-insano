@@ -78,10 +78,10 @@ export default function MenuLateral({ playlists = [], aoTocar, aberto, aoFechar 
                   }}
                   className="w-full flex items-center gap-3 px-1.5 py-1.5 rounded-xl hover:bg-white/5 text-slate-200 transition cursor-pointer text-left"
                 >
-                  {playlist.cover_url ? (
+                  {playlist.url_capa ? (
                     <img
-                      src={resolverUrlMidia(playlist.cover_url)}
-                      alt={playlist.name}
+                      src={resolverUrlMidia(playlist.url_capa)}
+                      alt={playlist.nome}
                       loading="lazy"
                       className="w-9 h-9 rounded-lg object-cover shrink-0 border border-white/10"
                     />
@@ -90,7 +90,7 @@ export default function MenuLateral({ playlists = [], aoTocar, aberto, aoFechar 
                       <ListMusic className="w-4 h-4 text-violet-400" />
                     </div>
                   )}
-                  <span className="text-sm font-medium truncate">{playlist.name}</span>
+                  <span className="text-sm font-medium truncate">{playlist.nome}</span>
                 </button>
               ))}
             </div>

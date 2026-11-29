@@ -50,9 +50,9 @@ export function ProvedorTocador({ children }) {
 
     setMusicaAtual(musica);
     setTempoAtual(0);
-    setDuracao(musica.duration || 0);
+    setDuracao(musica.duracao || 0);
 
-    audio.src = resolverUrlMidia(musica.stream_url || musica.audio_url);
+    audio.src = resolverUrlMidia(musica.url_stream || musica.url_audio);
     audio.volume = volume;
     iniciarReproducao();
   }

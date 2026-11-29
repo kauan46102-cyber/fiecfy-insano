@@ -16,8 +16,8 @@ export default function BarraPlayer() {
     alterarVolume,
   } = useTocador();
 
-  const capa = resolverUrlMidia(musicaAtual?.cover_url || musicaAtual?.album?.cover_url);
-  const total = duracao || musicaAtual?.duration || 0;
+  const capa = resolverUrlMidia(musicaAtual?.url_capa || musicaAtual?.album?.url_capa);
+  const total = duracao || musicaAtual?.duracao || 0;
 
   return (
     <footer className="fixed bottom-0 left-0 right-0 z-40 h-20 bg-[#0d0917]/95 backdrop-blur-xl border-t border-violet-500/20 px-4 md:px-6 flex items-center justify-between gap-4">
@@ -27,7 +27,7 @@ export default function BarraPlayer() {
             <img
               key={musicaAtual?.id}
               src={capa}
-              alt={musicaAtual?.title}
+              alt={musicaAtual?.titulo}
               onError={(evento) => {
                 evento.currentTarget.style.display = 'none';
               }}
@@ -40,10 +40,10 @@ export default function BarraPlayer() {
 
         <div className="min-w-0">
           <p className="text-sm font-semibold text-white truncate">
-            {musicaAtual?.title || 'Selecione uma música'}
+            {musicaAtual?.titulo || 'Selecione uma música'}
           </p>
           <p className="text-xs text-slate-400 truncate">
-            {musicaAtual?.artist?.name || 'FIECfy'}
+            {musicaAtual?.artista?.nome || 'FIECfy'}
           </p>
         </div>
       </div>

@@ -13,46 +13,54 @@ class Album extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public const CREATED_AT = 'criado_em';
+
+    public const UPDATED_AT = 'atualizado_em';
+
+    public const DELETED_AT = 'excluido_em';
+
+    protected $table = 'albums';
+
     protected $fillable = [
-        'artist_id',
-        'title',
-        'release_date',
-        'cover_url',
-        'category',
-        'description',
+        'artista_id',
+        'titulo',
+        'data_lancamento',
+        'url_capa',
+        'categoria',
+        'descricao',
     ];
 
-    protected $appends = ['release_date_br'];
+    protected $appends = ['data_lancamento_br'];
 
     protected function casts(): array
     {
         return [
-            'release_date' => 'date',
+            'data_lancamento' => 'date',
         ];
     }
 
-    protected function title(): Attribute
+    protected function titulo(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $value) => $value,
-            set: fn (string $value) => mb_strtoupper(trim($value), 'UTF-8'),
+            get: fn (?string $valor) => $valor,
+            set: fn (string $valor) => mb_strtoupper(trim($valor), 'UTF-8'),
         );
     }
 
-    protected function releaseDateBr(): Attribute
+    protected function dataLancamentoBr(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->release_date ? $this->release_date->format('d/m/Y') : null,
+            get: fn () => $this->data_lancamento ? $this->data_lancamento->format('d/m/Y') : null,
         );
     }
 
-    public function artist(): BelongsTo
+    public function artista(): BelongsTo
     {
-        return $this->belongsTo(Artist::class);
+        return $this->belongsTo(Artista::class, 'artista_id');
     }
 
-    public function songs(): HasMany
+    public function musicas(): HasMany
     {
-        return $this->hasMany(Song::class);
+        return $this->hasMany(Musica::class, 'album_id');
     }
 }

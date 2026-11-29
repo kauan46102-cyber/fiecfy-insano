@@ -12,34 +12,42 @@ class Playlist extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public const CREATED_AT = 'criado_em';
+
+    public const UPDATED_AT = 'atualizado_em';
+
+    public const DELETED_AT = 'excluido_em';
+
+    protected $table = 'playlists';
+
     protected $fillable = [
-        'user_id',
-        'name',
-        'description',
-        'cover_url',
-        'category',
-        'is_public',
-        'is_system',
+        'usuario_id',
+        'nome',
+        'descricao',
+        'url_capa',
+        'categoria',
+        'publica',
+        'sistema',
     ];
 
     protected function casts(): array
     {
         return [
-            'is_public' => 'boolean',
-            'is_system' => 'boolean',
+            'publica' => 'boolean',
+            'sistema' => 'boolean',
         ];
     }
 
-    public function user(): BelongsTo
+    public function usuario(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Usuario::class, 'usuario_id');
     }
 
-    public function songs(): BelongsToMany
+    public function musicas(): BelongsToMany
     {
-        return $this->belongsToMany(Song::class, 'playlist_song')
-            ->withPivot('position', 'added_at')
-            ->orderByPivot('position')
-            ->withTimestamps();
+        return $this->belongsToMany(Musica::class, 'playlist_musica', 'playlist_id', 'musica_id')
+            ->withPivot('posicao', 'adicionada_em')
+            ->orderByPivot('posicao')
+            ->withTimestamps('criado_em', 'atualizado_em');
     }
 }

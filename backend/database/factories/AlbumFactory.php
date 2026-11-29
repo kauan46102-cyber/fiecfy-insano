@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Album;
-use App\Models\Artist;
+use App\Models\Artista;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AlbumFactory extends Factory
@@ -13,18 +13,12 @@ class AlbumFactory extends Factory
     public function definition(): array
     {
         return [
-            'artist_id' => Artist::factory(),
-            'title' => fake()->words(3, true),
-            'release_date' => fake()->dateTimeBetween('-5 years', 'now')->format('Y-m-d'),
-            'cover_url' => fake()->randomElement([
-                'covers/kick_back.jpg',
-                'covers/chouzetsu_dynamic.jpg',
-                'covers/gurenge.jpg',
-                'covers/naruto_shippuden_op1.jpg',
-                'covers/cruel_angels_thesis.jpg',
-            ]),
-            'category' => fake()->randomElement(['Jogos', 'Músicas', 'Em alta']),
-            'description' => fake()->sentence(10),
+            'artista_id' => Artista::factory(),
+            'titulo' => fake()->unique()->words(3, true),
+            'data_lancamento' => fake()->dateTimeBetween('-10 years', 'now'),
+            'url_capa' => 'covers/cover_anime.jpg',
+            'categoria' => fake()->randomElement(['Em alta', 'Músicas', 'Jogos']),
+            'descricao' => fake()->sentence(12),
         ];
     }
 }

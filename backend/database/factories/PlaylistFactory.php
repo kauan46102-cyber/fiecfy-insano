@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Playlist;
-use App\Models\User;
+use App\Models\Usuario;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PlaylistFactory extends Factory
@@ -13,18 +13,13 @@ class PlaylistFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
-            'name' => ucfirst(fake()->words(2, true)),
-            'description' => 'Playlist • FIECfy',
-            'cover_url' => fake()->randomElement([
-                'covers/cover_anime.jpg',
-                'covers/cover_descobertas.jpg',
-                'covers/cover_lofi.jpg',
-                'covers/cover_top50.jpg',
-            ]),
-            'category' => fake()->randomElement(['Músicas', 'Jogos', 'Em alta']),
-            'is_public' => true,
-            'is_system' => false,
+            'usuario_id' => Usuario::factory(),
+            'nome' => fake()->unique()->words(3, true),
+            'descricao' => fake()->sentence(10),
+            'url_capa' => 'covers/cover_lofi.jpg',
+            'categoria' => fake()->randomElement(['Descobertas', 'Anime', 'Lo-fi', 'Top 50']),
+            'publica' => true,
+            'sistema' => false,
         ];
     }
 }

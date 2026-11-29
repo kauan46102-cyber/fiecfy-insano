@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Menu, Music2, Play, RefreshCw, Search, WifiOff } from 'lucide-react';
 import { toast } from 'sonner';
-import api from '../services/api';
+import api from '../servicos/api';
 import { useTocador } from '../context/ContextoTocador';
 import MenuLateral from '../components/MenuLateral';
 import CartaoPlaylist from '../components/CartaoPlaylist';
@@ -37,13 +37,13 @@ export default function Inicio() {
     try {
       const [respostaPlaylists, respostaMusicas] = await Promise.all([
         api.get('/playlists'),
-        api.get('/songs'),
+        api.get('/musicas'),
       ]);
 
-      setPlaylists(respostaPlaylists.data.data);
-      setMusicas(respostaMusicas.data.data);
-      setPagina(respostaMusicas.data.meta.current_page);
-      setUltimaPagina(respostaMusicas.data.meta.last_page);
+      setPlaylists(respostaPlaylists.data.dados);
+      setMusicas(respostaMusicas.data.dados);
+      setPagina(respostaMusicas.data.meta.pagina_atual);
+      setUltimaPagina(respostaMusicas.data.meta.ultima_pagina);
       setTotal(respostaMusicas.data.meta.total);
     } catch (e) {
       setErro(true);
@@ -61,17 +61,17 @@ export default function Inicio() {
     setCarregandoMusicas(true);
 
     try {
-      const resposta = await api.get('/songs', {
+      const resposta = await api.get('/musicas', {
         params: {
           page: paginaPedida,
-          search: termo || undefined,
-          category: filtro || undefined,
+          busca: termo || undefined,
+          categoria: filtro || undefined,
         },
       });
 
-      setMusicas(resposta.data.data);
-      setPagina(resposta.data.meta.current_page);
-      setUltimaPagina(resposta.data.meta.last_page);
+      setMusicas(resposta.data.dados);
+      setPagina(resposta.data.meta.pagina_atual);
+      setUltimaPagina(resposta.data.meta.ultima_pagina);
       setTotal(resposta.data.meta.total);
     } catch (e) {
       toast.error('Erro ao buscar músicas.');
@@ -97,7 +97,7 @@ export default function Inicio() {
   }
 
   function tocarPlaylist(playlist) {
-    const faixas = playlist.songs || [];
+    const faixas = playlist.musicas || [];
 
     if (!faixas.length) {
       toast.info('Esta playlist ainda não possui músicas.');
@@ -105,7 +105,7 @@ export default function Inicio() {
     }
 
     tocarMusica(faixas[0], faixas);
-    toast.success(`Tocando "${playlist.name}"`);
+    toast.success(`Tocando "${playlist.nome}"`);
   }
 
   return (
@@ -144,7 +144,7 @@ export default function Inicio() {
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:flex flex-col items-end leading-tight">
               <span className="text-xs font-semibold text-white truncate max-w-[140px]">
-                {usuario?.name || 'Ouvinte'}
+                {usuario?.nome || 'Ouvinte'}
               </span>
               <span className="text-[10px] text-slate-400">Ouvinte FIECfy</span>
             </div>
@@ -224,7 +224,7 @@ export default function Inicio() {
                       key={playlist.id}
                       playlist={playlist}
                       tocandoAgora={
-                        tocando && playlist.songs?.some((musica) => musica.id === musicaAtual?.id)
+                        tocando && playlist.musicas?.some((musica) => musica.id === musicaAtual?.id)
                       }
                       aoTocar={tocarPlaylist}
                     />

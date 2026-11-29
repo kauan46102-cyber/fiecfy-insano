@@ -3,153 +3,112 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StorePlaylistRequest;
-use App\Http\Requests\UpdatePlaylistRequest;
+use App\Http\Requests\AtualizarPlaylistRequest;
+use App\Http\Requests\SalvarPlaylistRequest;
 use App\Http\Resources\PlaylistResource;
 use App\Models\Playlist;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Storage;
 
 class PlaylistController extends Controller
 {
-    public function index(Request $request): AnonymousResourceCollection
+    private function carregar(): Builder
     {
-        $playlists = Playlist::with(['user', 'songs.artist', 'songs.album'])
-            ->withCount('songs')
-            ->when($request->query('trashed'), fn ($query) => $query->onlyTrashed())
-            ->when($request->query('search'), fn ($query, $search) => $query->where('name', 'like', "%{$search}%"))
-            ->orderByDesc('is_system')
-            ->orderBy('id')
-            ->paginate(15);
-
-        return PlaylistResource::collection($playlists);
+        return Playlist::with('musicas.artista', 'musicas.album')->withCount('musicas');
     }
 
-    public function show(int $id): JsonResponse
+    public function listar(Request $requisicao): JsonResponse
     {
-        $playlist = Playlist::with(['user', 'songs.artist', 'songs.album'])
-            ->withCount('songs')
-            ->findOrFail($id);
+        $consulta = $this->carregar();
 
-        return response()->json([
-            'success' => true,
-            'data' => new PlaylistResource($playlist),
-        ]);
-    }
-
-    public function store(StorePlaylistRequest $request): JsonResponse
-    {
-        $data = $request->validated();
-        $songIds = $data['song_ids'] ?? [];
-        unset($data['song_ids']);
-
-        if ($request->hasFile('cover')) {
-            $data['cover_url'] = Storage::disk('public')->putFile('covers', $request->file('cover'));
+        if ($requisicao->boolean('excluidas')) {
+            $consulta->onlyTrashed();
         }
 
-        unset($data['cover']);
-        $data['user_id'] = $request->user()->id;
-
-        $playlist = Playlist::create($data);
-
-        foreach (array_values($songIds) as $posicao => $songId) {
-            $playlist->songs()->attach($songId, ['position' => $posicao + 1]);
+        if ($requisicao->filled('busca')) {
+            $consulta->where('nome', 'like', '%'.$requisicao->busca.'%');
         }
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Playlist criada com sucesso!',
-            'data' => new PlaylistResource($this->carregar($playlist)),
-        ], 201);
+        return $this->paginado($consulta->paginate(15), PlaylistResource::class);
     }
 
-    public function update(UpdatePlaylistRequest $request, int $id): JsonResponse
+    public function mostrar(int $id): JsonResponse
+    {
+        return $this->item(PlaylistResource::class, $this->carregar()->findOrFail($id));
+    }
+
+    public function salvar(SalvarPlaylistRequest $requisicao): JsonResponse
+    {
+        $dados = $requisicao->validated();
+        $dados['usuario_id'] = $requisicao->user()->id;
+
+        if ($requisicao->hasFile('capa')) {
+            $dados['url_capa'] = Storage::disk('public')->putFile('covers', $requisicao->file('capa'));
+        }
+
+        $playlist = Playlist::create($dados);
+
+        return $this->item(PlaylistResource::class, $playlist, 201);
+    }
+
+    public function atualizar(AtualizarPlaylistRequest $requisicao, int $id): JsonResponse
     {
         $playlist = Playlist::findOrFail($id);
-        $data = $request->validated();
+        $dados = $requisicao->validated();
 
-        if ($request->hasFile('cover')) {
-            $data['cover_url'] = Storage::disk('public')->putFile('covers', $request->file('cover'));
+        if ($requisicao->hasFile('capa')) {
+            $dados['url_capa'] = Storage::disk('public')->putFile('covers', $requisicao->file('capa'));
         }
 
-        unset($data['cover']);
-        $playlist->update($data);
+        $playlist->update($dados);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Playlist atualizada com sucesso!',
-            'data' => new PlaylistResource($this->carregar($playlist)),
-        ]);
+        return $this->item(PlaylistResource::class, $playlist);
     }
 
-    public function destroy(int $id): JsonResponse
+    public function excluir(int $id): JsonResponse
     {
         Playlist::findOrFail($id)->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Playlist movida para a lixeira virtual.',
-        ]);
+        return $this->mensagem('Playlist enviada para a lixeira.');
     }
 
-    public function restore(int $id): JsonResponse
+    public function restaurar(int $id): JsonResponse
     {
-        $playlist = Playlist::onlyTrashed()->findOrFail($id);
-        $playlist->restore();
+        Playlist::onlyTrashed()->findOrFail($id)->restore();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Playlist restaurada com sucesso!',
-            'data' => new PlaylistResource($this->carregar($playlist)),
-        ]);
+        return $this->mensagem('Playlist restaurada com sucesso.');
     }
 
-    public function forceDelete(int $id): JsonResponse
+    public function excluirDefinitivo(int $id): JsonResponse
     {
-        Playlist::withTrashed()->findOrFail($id)->forceDelete();
+        Playlist::onlyTrashed()->findOrFail($id)->forceDelete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Playlist excluída permanentemente.',
-        ]);
+        return $this->mensagem('Playlist excluída definitivamente.');
     }
 
-    public function addSong(Request $request, int $id): JsonResponse
+    public function adicionarMusica(Request $requisicao, int $id): JsonResponse
     {
-        $request->validate([
-            'song_id' => ['required', 'integer', 'exists:songs,id'],
+        $dados = $requisicao->validate([
+            'musica_id' => ['required', 'integer', 'exists:musicas,id'],
+            'posicao' => ['nullable', 'integer', 'min:1'],
         ]);
 
         $playlist = Playlist::findOrFail($id);
-        $proximaPosicao = ($playlist->songs()->max('position') ?? 0) + 1;
+        $posicao = $dados['posicao'] ?? $playlist->musicas()->count() + 1;
 
-        $playlist->songs()->syncWithoutDetaching([
-            $request->input('song_id') => ['position' => $proximaPosicao],
+        $playlist->musicas()->syncWithoutDetaching([
+            $dados['musica_id'] => ['posicao' => $posicao, 'adicionada_em' => now()],
         ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Música adicionada à playlist!',
-            'data' => new PlaylistResource($this->carregar($playlist)),
-        ]);
+        return $this->item(PlaylistResource::class, $this->carregar()->findOrFail($id));
     }
 
-    public function removeSong(int $id, int $songId): JsonResponse
+    public function removerMusica(int $id, int $musicaId): JsonResponse
     {
-        $playlist = Playlist::findOrFail($id);
-        $playlist->songs()->detach($songId);
+        Playlist::findOrFail($id)->musicas()->detach($musicaId);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Música removida da playlist.',
-            'data' => new PlaylistResource($this->carregar($playlist)),
-        ]);
-    }
-
-    private function carregar(Playlist $playlist): Playlist
-    {
-        return $playlist->fresh()->load(['user', 'songs.artist', 'songs.album'])->loadCount('songs');
+        return $this->item(PlaylistResource::class, $this->carregar()->findOrFail($id));
     }
 }
