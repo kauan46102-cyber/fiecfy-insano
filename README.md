@@ -111,6 +111,6 @@ MAIL_MAILER=log
 LOG_CHANNEL=stderr
 ```
 
-O Railway roda as migrations e o `storage:link` sozinho. No primeiro deploy, use o Pre-Deploy Command `php artisan migrate --force && php artisan db:seed --force` e depois apague.
+No primeiro deploy, use o Pre-Deploy Command `php artisan migrate --force --seed && php artisan storage:link`. Depois que o banco estiver populado, troque por `php artisan migrate --force && php artisan storage:link`, senão o seed roda a cada deploy.
 
 **Front-end na Vercel:** importe o repositório com Root Directory `frontend` e a variável `VITE_API_URL=https://SEU-APP.up.railway.app/api`.
