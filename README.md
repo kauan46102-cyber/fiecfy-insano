@@ -114,3 +114,21 @@ LOG_CHANNEL=stderr
 No primeiro deploy, use o Pre-Deploy Command `php artisan migrate --force --seed && php artisan storage:link`. Depois que o banco estiver populado, troque por `php artisan migrate --force && php artisan storage:link`, senão o seed roda a cada deploy.
 
 **Front-end na Vercel:** importe o repositório com Root Directory `frontend` e a variável `VITE_API_URL=https://SEU-APP.up.railway.app/api`.
+
+## 8. Entrega no Classroom
+
+Poste os quatro itens:
+
+1. Link do repositório no GitHub.
+2. Link do site na Vercel.
+3. URL base da API em produção, por exemplo `https://SEU-APP.up.railway.app/api`.
+4. Arquivo `database/FIECfy_ThunderClient_Postman_Collection.json`.
+
+Antes de postar, confirme que o repositório não tem `node_modules` nem `.env`:
+
+```bash
+git ls-files | grep -c node_modules
+git ls-files | grep -c "\.env$"
+```
+
+Os dois comandos devem devolver `0`.
