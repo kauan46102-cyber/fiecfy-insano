@@ -1,10 +1,10 @@
-# Dependências
+# Dependências (REGRA DE OURO: nunca subir node_modules ou vendor)
 node_modules/
 frontend/node_modules/
 backend/vendor/
 backend/node_modules/
 
-# Ambiente
+# Arquivos de ambiente sensíveis
 .env
 .env.*
 backend/.env
@@ -14,7 +14,7 @@ frontend/.env.*
 !backend/.env.example
 !frontend/.env.example
 
-# Build e cache
+# Builds e caches
 frontend/dist/
 frontend/dist-ssr/
 backend/public/hot

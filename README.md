@@ -7,7 +7,7 @@ Clone do Spotify com React + Vite + Tailwind no front-end e Laravel 11 + MySQL n
 Crie o banco no MySQL (porta 3306, usuário `root`, sem senha):
 
 ```sql
-CREATE DATABASE fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE Fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash
@@ -28,8 +28,6 @@ Usuário criado pelo seeder: `aluno@fiecfy.com` / `12345678`.
 O `storage:link` é obrigatório: as capas e os MP3 ficam em `storage/app/public` e são servidos por `/storage/...`.
 
 O player usa `GET /api/musicas/{id}/audio`, que responde com `206 Partial Content` e aceita Range. Sem isso a barra de progresso não avança no `php artisan serve`.
-
-Para rodar os testes, crie o banco `fiecfy_teste` uma vez e rode `php artisan test` dentro de `backend`.
 
 ## 2. Front-end (React + Vite + Tailwind)
 
@@ -113,24 +111,6 @@ MAIL_MAILER=log
 LOG_CHANNEL=stderr
 ```
 
-No primeiro deploy, use o Pre-Deploy Command `php artisan migrate --force --seed && php artisan storage:link`. Depois que o banco estiver populado, troque por `php artisan migrate --force && php artisan storage:link`, senão o seed roda a cada deploy.
+O Railway roda as migrations e o `storage:link` sozinho. No primeiro deploy, use o Pre-Deploy Command `php artisan migrate --force && php artisan db:seed --force` e depois apague.
 
 **Front-end na Vercel:** importe o repositório com Root Directory `frontend` e a variável `VITE_API_URL=https://SEU-APP.up.railway.app/api`.
-
-## 8. Entrega no Classroom
-
-Poste os quatro itens:
-
-1. Link do repositório no GitHub.
-2. Link do site na Vercel.
-3. URL base da API em produção, por exemplo `https://SEU-APP.up.railway.app/api`.
-4. Arquivo `database/FIECfy_ThunderClient_Postman_Collection.json`.
-
-Antes de postar, confirme que o repositório não tem `node_modules` nem `.env`:
-
-```bash
-git ls-files | grep -c node_modules
-git ls-files | grep -c "\.env$"
-```
-
-Os dois comandos devem devolver `0`.

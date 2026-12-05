@@ -32,13 +32,7 @@
             "url": "{{baseUrl}}/cadastrar",
             "body": {
               "type": "json",
-              "raw": "{\n  \"nome\": \"Novo Ouvinte\",\n  \"email\": \"novo@fiecfy.com\",\n  \"senha\": \"12345678\",\n  \"senha_confirmation\": \"12345678\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"nome\": \"Novo Ouvinte\",\n  \"email\": \"novo@fiecfy.com\",\n  \"senha\": \"12345678\",\n  \"senha_confirmation\": \"12345678\"\n}"
             }
           }
         },
@@ -59,13 +53,7 @@
             "url": "{{baseUrl}}/entrar",
             "body": {
               "type": "json",
-              "raw": "{\n  \"email\": \"aluno@fiecfy.com\",\n  \"senha\": \"12345678\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"email\": \"aluno@fiecfy.com\",\n  \"senha\": \"12345678\"\n}"
             }
           }
         },
@@ -161,13 +149,7 @@
             "url": "{{baseUrl}}/artistas",
             "body": {
               "type": "json",
-              "raw": "{\n  \"nome\": \"Novo Artista\",\n  \"genero\": \"J-Pop\",\n  \"bio\": \"Artista cadastrado pela collection.\",\n  \"ouvintes_mensais\": 15000,\n  \"verificado\": true\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"nome\": \"Novo Artista\",\n  \"genero\": \"J-Pop\",\n  \"bio\": \"Artista cadastrado pela collection.\",\n  \"ouvintes_mensais\": 15000,\n  \"verificado\": true\n}"
             }
           }
         },
@@ -188,13 +170,7 @@
             "url": "{{baseUrl}}/artistas/1",
             "body": {
               "type": "json",
-              "raw": "{\n  \"nome\": \"Artista Atualizado\",\n  \"genero\": \"J-Rock\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"nome\": \"Artista Atualizado\",\n  \"genero\": \"J-Rock\"\n}"
             }
           }
         },
@@ -259,13 +235,7 @@
             "url": "{{baseUrl}}/albums",
             "body": {
               "type": "json",
-              "raw": "{\n  \"artista_id\": 1,\n  \"titulo\": \"Novo Álbum\",\n  \"data_lancamento\": \"2024-05-20\",\n  \"categoria\": \"Em alta\",\n  \"descricao\": \"Álbum cadastrado pela collection.\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"artista_id\": 1,\n  \"titulo\": \"Novo Álbum\",\n  \"data_lancamento\": \"2024-05-20\",\n  \"categoria\": \"Em alta\",\n  \"descricao\": \"Álbum cadastrado pela collection.\"\n}"
             }
           }
         },
@@ -286,13 +256,7 @@
             "url": "{{baseUrl}}/albums/1",
             "body": {
               "type": "json",
-              "raw": "{\n  \"titulo\": \"Álbum Atualizado\",\n  \"categoria\": \"Músicas\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"titulo\": \"Álbum Atualizado\",\n  \"categoria\": \"Músicas\"\n}"
             }
           }
         },
@@ -374,13 +338,7 @@
             "url": "{{baseUrl}}/musicas",
             "body": {
               "type": "json",
-              "raw": "{\n  \"album_id\": 1,\n  \"artista_id\": 1,\n  \"titulo\": \"Nova Música\",\n  \"duracao\": 180,\n  \"url_audio\": \"songs/kick_back.mp3\",\n  \"url_capa\": \"covers/kick_back.jpg\",\n  \"categoria\": \"Em alta\",\n  \"destaque\": true,\n  \"lancamento\": \"2024-05-20\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"album_id\": 1,\n  \"artista_id\": 1,\n  \"titulo\": \"Nova Música\",\n  \"duracao\": 180,\n  \"url_audio\": \"songs/kick_back.mp3\",\n  \"url_capa\": \"covers/kick_back.jpg\",\n  \"categoria\": \"Em alta\",\n  \"destaque\": true,\n  \"lancamento\": \"2024-05-20\"\n}"
             }
           }
         },
@@ -401,13 +359,7 @@
             "url": "{{baseUrl}}/musicas",
             "body": {
               "type": "json",
-              "raw": "{\n  \"album_id\": 1,\n  \"artista_id\": 1,\n  \"titulo\": \"Música Enviada\",\n  \"duracao\": 200,\n  \"url_audio\": \"songs/kick_back.mp3\",\n  \"audio\": \"<selecionar arquivo mp3>\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"album_id\": 1,\n  \"artista_id\": 1,\n  \"titulo\": \"Música Enviada\",\n  \"duracao\": 200,\n  \"url_audio\": \"songs/kick_back.mp3\",\n  \"audio\": \"<selecionar arquivo mp3>\"\n}"
             }
           }
         },
@@ -428,13 +380,7 @@
             "url": "{{baseUrl}}/musicas/1",
             "body": {
               "type": "json",
-              "raw": "{\n  \"titulo\": \"Música Atualizada\",\n  \"duracao\": 95\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"titulo\": \"Música Atualizada\",\n  \"duracao\": 95\n}"
             }
           }
         },
@@ -512,13 +458,7 @@
             "url": "{{baseUrl}}/playlists",
             "body": {
               "type": "json",
-              "raw": "{\n  \"nome\": \"Nova Playlist\",\n  \"descricao\": \"Playlist criada pela collection.\",\n  \"categoria\": \"Anime\",\n  \"publica\": true\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"nome\": \"Nova Playlist\",\n  \"descricao\": \"Playlist criada pela collection.\",\n  \"categoria\": \"Anime\",\n  \"publica\": true\n}"
             }
           }
         },
@@ -539,13 +479,7 @@
             "url": "{{baseUrl}}/playlists/1",
             "body": {
               "type": "json",
-              "raw": "{\n  \"nome\": \"Playlist Atualizada\",\n  \"descricao\": \"Descrição atualizada.\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"nome\": \"Playlist Atualizada\",\n  \"descricao\": \"Descrição atualizada.\"\n}"
             }
           }
         },
@@ -605,13 +539,7 @@
             "url": "{{baseUrl}}/playlists/1/musicas",
             "body": {
               "type": "json",
-              "raw": "{\n  \"musica_id\": 2,\n  \"posicao\": 4\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"musica_id\": 2,\n  \"posicao\": 4\n}"
             }
           }
         },
@@ -650,33 +578,11 @@
             "url": "{{baseUrl}}/enviar-arquivo",
             "body": {
               "type": "json",
-              "raw": "{\n  \"arquivo\": \"<selecionar arquivo>\",\n  \"pasta\": \"covers\"\n}",
-              "mode": "raw",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n  \"arquivo\": \"<selecionar arquivo>\",\n  \"pasta\": \"covers\"\n}"
             }
           }
         }
       ]
-    }
-  ],
-  "info": {
-    "_postman_id": "6d9fe049-48ff-4bef-8b68-6397650af118",
-    "name": "FIECfy API",
-    "description": "Collection da API FIECfy com todas as rotas. Rode Entrar e copie o token para a variavel token.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://127.0.0.1:8000/api"
-    },
-    {
-      "key": "token",
-      "value": ""
     }
   ]
 }
