@@ -132,7 +132,7 @@ export default function Cadastrar() {
 
         <p className="text-center text-xs text-slate-300 mt-6">
           Já tem uma conta?{' '}
-          <Link to="/login" className="text-[#a855f7] hover:text-violet-300 font-semibold">
+          <Link to="/entrar" className="text-[#a855f7] hover:text-violet-300 font-semibold">
             Entrar
           </Link>
         </p>

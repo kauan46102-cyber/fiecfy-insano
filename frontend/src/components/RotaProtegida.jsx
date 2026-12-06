@@ -4,7 +4,7 @@ export default function RotaProtegida({ children }) {
   const token = localStorage.getItem('token');
 
   if (!token) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/entrar" replace />;
   }
 
   return children;

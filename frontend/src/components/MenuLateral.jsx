@@ -10,7 +10,7 @@ export default function MenuLateral({ playlists = [], aoTocar, aberto, aoFechar 
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     toast.success('Você saiu da conta.');
-    navegar('/login');
+    navegar('/entrar');
   }
 
   return (

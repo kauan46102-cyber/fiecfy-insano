@@ -13,8 +13,8 @@ export default function App() {
         <Toaster richColors position="top-right" theme="dark" />
 
         <Routes>
-          <Route path="/login" element={<Entrar />} />
-          <Route path="/register" element={<Cadastrar />} />
+          <Route path="/entrar" element={<Entrar />} />
+          <Route path="/cadastrar" element={<Cadastrar />} />
           <Route
             path="/"
             element={
