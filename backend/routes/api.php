@@ -8,6 +8,51 @@ use App\Http\Controllers\Api\MusicaController;
 use App\Http\Controllers\Api\PlaylistController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', fn () => response()->json([
+    'sucesso' => true,
+    'servico' => 'FIECfy API RESTful',
+    'versao' => '1.0.0',
+    'rotas' => [
+        'publicas' => [
+            'GET /api' => 'Este índice',
+            'GET /api/saude' => 'Verificação de disponibilidade',
+            'POST /api/cadastrar' => 'Cria uma conta e devolve o token',
+            'POST /api/entrar' => 'Autentica e devolve o token',
+            'GET /api/artistas' => 'Lista artistas com paginação e busca',
+            'GET /api/artistas/{id}' => 'Detalha um artista com álbuns e músicas',
+            'GET /api/albums' => 'Lista álbuns com paginação e busca',
+            'GET /api/albums/{id}' => 'Detalha um álbum com artista e músicas',
+            'GET /api/musicas' => 'Lista músicas com paginação, busca e categoria',
+            'GET /api/musicas/{id}' => 'Detalha uma música',
+            'GET /api/musicas/{id}/audio' => 'Transmite o áudio com suporte a Range',
+            'GET /api/playlists' => 'Lista playlists com paginação e busca',
+            'GET /api/playlists/{id}' => 'Detalha uma playlist com as músicas',
+        ],
+        'protegidas' => [
+            'POST /api/sair' => 'Encerra a sessão do token atual',
+            'GET /api/eu' => 'Devolve o usuário autenticado',
+            'POST /api/enviar-arquivo' => 'Envia capa ou faixa MP3',
+            'POST /api/artistas' => 'Cria artista',
+            'PUT /api/artistas/{id}' => 'Atualiza artista',
+            'DELETE /api/artistas/{id}' => 'Remove artista',
+            'POST /api/albums' => 'Cria álbum',
+            'PUT /api/albums/{id}' => 'Atualiza álbum',
+            'DELETE /api/albums/{id}' => 'Remove álbum',
+            'POST /api/musicas' => 'Cria música',
+            'PUT /api/musicas/{id}' => 'Atualiza música',
+            'DELETE /api/musicas/{id}' => 'Remove música',
+            'POST /api/playlists' => 'Cria playlist',
+            'PUT /api/playlists/{id}' => 'Atualiza playlist',
+            'DELETE /api/playlists/{id}' => 'Envia playlist para a lixeira',
+            'POST /api/playlists/{id}/restaurar' => 'Restaura playlist da lixeira',
+            'DELETE /api/playlists/{id}/definitivo' => 'Exclui playlist em definitivo',
+            'POST /api/playlists/{id}/musicas' => 'Adiciona música à playlist',
+            'DELETE /api/playlists/{id}/musicas/{musicaId}' => 'Remove música da playlist',
+        ],
+    ],
+    'autenticacao' => 'Bearer Token obtido em POST /api/entrar',
+]));
+
 Route::get('/saude', fn () => response()->json([
     'sucesso' => true,
     'servico' => 'FIECfy API RESTful',
