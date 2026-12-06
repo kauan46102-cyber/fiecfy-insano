@@ -6,8 +6,6 @@ Clone do Spotify com React + Vite + Tailwind no front-end e Laravel 11 + MySQL n
 
 - Repositório: https://github.com/kauan46102-cyber/fiecfy-insano
 - Site: https://fiecfy-insano.vercel.app
-- API: https://fiecfy-insano-production.up.railway.app/api
-
 ## Conta de teste
 
 - E-mail: aluno@fiecfy.com
