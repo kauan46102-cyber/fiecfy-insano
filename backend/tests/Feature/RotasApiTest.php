@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ExemploTest extends TestCase
+class RotasApiTest extends TestCase
 {
     use RefreshDatabase;
 

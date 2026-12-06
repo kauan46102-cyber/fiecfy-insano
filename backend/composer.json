@@ -1,8 +1,8 @@
 {
-    "name": "laravel/laravel",
+    "name": "fiecfy/api",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "API RESTful do FIECfy, projeto final de LP IV.",
+    "keywords": ["fiecfy", "api", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.2",
