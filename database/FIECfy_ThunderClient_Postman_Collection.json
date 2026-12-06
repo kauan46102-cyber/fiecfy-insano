@@ -92,6 +92,19 @@
       "name": "Sistema",
       "item": [
         {
+          "name": "Indice de rotas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}"
+          }
+        },
+        {
           "name": "Verificar saúde da API",
           "request": {
             "method": "GET",
@@ -751,7 +764,7 @@
   "info": {
     "_postman_id": "6d9fe049-48ff-4bef-8b68-6397650af118",
     "name": "FIECfy API",
-    "description": "Collection da API FIECfy com todas as rotas. Rode Entrar e copie o token para a variavel token.",
+    "description": "Collection da API FIECfy com todas as rotas do projeto, apontando para a API publicada. Nenhuma URL precisa ser montada a mao: o endereco base fica na variavel baseUrl.\n\nComo testar:\n1. Abra a pasta Autenticacao e rode Entrar. A resposta traz o token.\n2. Copie o valor do campo token e cole na variavel token, na aba Env.\n3. Rode qualquer rota protegida. O cabecalho Authorization: Bearer {{token}} ja vai preenchido.\n\nA pasta Sessao fica no fim de proposito: rodar Sair invalida o token e as rotas seguintes passariam a dar 401.\n\nConta de teste: aluno@fiecfy.com com a senha 12345678.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
