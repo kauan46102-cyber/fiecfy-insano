@@ -13,7 +13,7 @@ php artisan key:generate
 Crie o banco no MySQL:
 
 ```sql
-CREATE DATABASE Fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 Depois:
@@ -42,6 +42,20 @@ npm run dev
 ## Login de teste
 
 `aluno@fiecfy.com` / senha `12345678`
+
+## Rodar os testes
+
+Os testes usam um banco separado, `fiecfy_teste`. Crie uma vez:
+
+```sql
+CREATE DATABASE fiecfy_teste CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Depois, dentro de `backend`:
+
+```bash
+php artisan test
+```
 
 ## Se aparecer "APPLICATION IN PRODUCTION"
 

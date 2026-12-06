@@ -7,7 +7,7 @@ Clone do Spotify com React + Vite + Tailwind no front-end e Laravel 11 + MySQL n
 Crie o banco no MySQL (porta 3306, usuário `root`, sem senha):
 
 ```sql
-CREATE DATABASE Fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE fiecfy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```bash
@@ -28,6 +28,8 @@ Usuário criado pelo seeder: `aluno@fiecfy.com` / `12345678`.
 O `storage:link` é obrigatório: as capas e os MP3 ficam em `storage/app/public` e são servidos por `/storage/...`.
 
 O player usa `GET /api/musicas/{id}/audio`, que responde com `206 Partial Content` e aceita Range. Sem isso a barra de progresso não avança no `php artisan serve`.
+
+Para rodar os testes, crie o banco `fiecfy_teste` uma vez e rode `php artisan test` dentro de `backend`.
 
 ## 2. Front-end (React + Vite + Tailwind)
 
