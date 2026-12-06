@@ -85,23 +85,6 @@
             ],
             "url": "{{baseUrl}}/eu"
           }
-        },
-        {
-          "name": "Sair",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{token}}"
-              }
-            ],
-            "url": "{{baseUrl}}/sair"
-          }
         }
       ]
     },
@@ -149,7 +132,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/artistas/1"
+            "url": "{{baseUrl}}/artistas/2"
           }
         },
         {
@@ -201,7 +184,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/artistas/1",
+            "url": "{{baseUrl}}/artistas/2",
             "body": {
               "type": "json",
               "raw": "{\n  \"nome\": \"Artista Atualizado\",\n  \"genero\": \"J-Rock\"\n}",
@@ -228,7 +211,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/artistas/1"
+            "url": "{{baseUrl}}/artistas/2"
           }
         }
       ]
@@ -259,7 +242,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/albums/1"
+            "url": "{{baseUrl}}/albums/2"
           }
         },
         {
@@ -311,7 +294,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/albums/1",
+            "url": "{{baseUrl}}/albums/2",
             "body": {
               "type": "json",
               "raw": "{\n  \"titulo\": \"Álbum Atualizado\",\n  \"categoria\": \"Músicas\"\n}",
@@ -338,7 +321,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/albums/1"
+            "url": "{{baseUrl}}/albums/2"
           }
         }
       ]
@@ -369,7 +352,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/musicas/1"
+            "url": "{{baseUrl}}/musicas/2"
           }
         },
         {
@@ -386,7 +369,7 @@
                 "value": "bytes=0-1023"
               }
             ],
-            "url": "{{baseUrl}}/musicas/1/audio"
+            "url": "{{baseUrl}}/musicas/2/audio"
           }
         },
         {
@@ -469,7 +452,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/musicas/1",
+            "url": "{{baseUrl}}/musicas/2",
             "body": {
               "type": "json",
               "raw": "{\n  \"titulo\": \"Música Atualizada\",\n  \"duracao\": 95\n}",
@@ -496,7 +479,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/musicas/1"
+            "url": "{{baseUrl}}/musicas/2"
           }
         }
       ]
@@ -540,7 +523,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1"
+            "url": "{{baseUrl}}/playlists/2"
           }
         },
         {
@@ -592,7 +575,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1",
+            "url": "{{baseUrl}}/playlists/2",
             "body": {
               "type": "json",
               "raw": "{\n  \"nome\": \"Playlist Atualizada\",\n  \"descricao\": \"Descrição atualizada.\"\n}",
@@ -619,7 +602,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1"
+            "url": "{{baseUrl}}/playlists/2"
           }
         },
         {
@@ -636,7 +619,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1/definitivo"
+            "url": "{{baseUrl}}/playlists/2/definitivo"
           }
         },
         {
@@ -653,7 +636,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1/restaurar"
+            "url": "{{baseUrl}}/playlists/2/restaurar"
           }
         },
         {
@@ -674,7 +657,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1/musicas",
+            "url": "{{baseUrl}}/playlists/2/musicas",
             "body": {
               "type": "json",
               "raw": "{\n  \"musica_id\": 2,\n  \"posicao\": 4\n}",
@@ -701,7 +684,7 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/playlists/1/musicas/2"
+            "url": "{{baseUrl}}/playlists/2/musicas/2"
           }
         }
       ]
@@ -738,6 +721,28 @@
                 }
               }
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sessão",
+      "item": [
+        {
+          "name": "Sair",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/sair"
           }
         }
       ]
