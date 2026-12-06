@@ -14,14 +14,16 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $usuario = Usuario::create([
-            'nome' => 'Aluno FIEC',
-            'email' => 'aluno@fiecfy.com',
-            'senha' => Hash::make('12345678'),
-            'url_avatar' => 'covers/avatar_anime.jpg',
-            'bio' => 'Ouvinte FIECfy.',
-            'papel' => 'admin',
-        ]);
+        $usuario = Usuario::updateOrCreate(
+            ['email' => 'aluno@fiecfy.com'],
+            [
+                'nome' => 'Aluno FIEC',
+                'senha' => Hash::make('12345678'),
+                'url_avatar' => 'covers/avatar_anime.jpg',
+                'bio' => 'Ouvinte FIECfy.',
+                'papel' => 'admin',
+            ]
+        );
 
         $catalogo = [
             [
@@ -105,18 +107,19 @@ class DatabaseSeeder extends Seeder
                 ]
             );
 
-            $musicas[] = Musica::create([
-                'album_id' => $album->id,
-                'artista_id' => $artista->id,
-                'titulo' => $item['titulo'],
-                'duracao' => $item['duracao'],
-                'url_audio' => $item['audio'],
-                'url_capa' => $item['capa'],
-                'categoria' => $item['categoria'],
-                'total_reproducoes' => random_int(1000, 900000),
-                'destaque' => $item['categoria'] === 'Em alta',
-                'lancamento' => $item['lancamento'],
-            ]);
+            $musicas[] = Musica::firstOrCreate(
+                ['titulo' => $item['titulo'], 'album_id' => $album->id],
+                [
+                    'artista_id' => $artista->id,
+                    'duracao' => $item['duracao'],
+                    'url_audio' => $item['audio'],
+                    'url_capa' => $item['capa'],
+                    'categoria' => $item['categoria'],
+                    'total_reproducoes' => random_int(1000, 900000),
+                    'destaque' => $item['categoria'] === 'Em alta',
+                    'lancamento' => $item['lancamento'],
+                ]
+            );
         }
 
         $playlists = [
@@ -151,26 +154,31 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($playlists as $item) {
-            $playlist = Playlist::create([
-                'usuario_id' => $usuario->id,
-                'nome' => $item['nome'],
-                'descricao' => $item['descricao'],
-                'url_capa' => $item['url_capa'],
-                'categoria' => $item['categoria'],
-                'publica' => true,
-                'sistema' => true,
-            ]);
+            $playlist = Playlist::firstOrCreate(
+                ['nome' => $item['nome'], 'usuario_id' => $usuario->id],
+                [
+                    'descricao' => $item['descricao'],
+                    'url_capa' => $item['url_capa'],
+                    'categoria' => $item['categoria'],
+                    'publica' => true,
+                    'sistema' => true,
+                ]
+            );
 
             foreach ($item['faixas'] as $posicao => $indice) {
-                $playlist->musicas()->attach($musicas[$indice]->id, [
-                    'posicao' => $posicao + 1,
-                    'adicionada_em' => now(),
+                $playlist->musicas()->syncWithoutDetaching([
+                    $musicas[$indice]->id => [
+                        'posicao' => $posicao + 1,
+                        'adicionada_em' => now(),
+                    ],
                 ]);
             }
         }
 
-        Artista::factory()->count(3)->create()->each(function (Artista $artista) {
-            Album::factory()->create(['artista_id' => $artista->id]);
-        });
+        if (Artista::count() === count($catalogo)) {
+            Artista::factory()->count(3)->create()->each(function (Artista $artista) {
+                Album::factory()->create(['artista_id' => $artista->id]);
+            });
+        }
     }
 }
