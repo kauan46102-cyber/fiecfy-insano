@@ -71,7 +71,7 @@ class Musica extends Model
 
     public function playlists(): BelongsToMany
     {
-        return $this->belongsToMany(Playlist::class, 'playlist_musica', 'musica_id', 'playlist_id')
+        return $this->belongsToMany(Playlist::class, 'playlist_song', 'musica_id', 'playlist_id')
             ->withPivot('posicao', 'adicionada_em')
             ->withTimestamps('criado_em', 'atualizado_em');
     }
