@@ -2,6 +2,6 @@
   "$schema": "https://schema.railpack.com",
   "provider": "php",
   "deploy": {
-    "startCommand": "php artisan migrate --force --seed && php artisan storage:link && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"
+    "startCommand": "sh -c 'php artisan migrate --force --seed; php artisan storage:link; exec php artisan serve --host=0.0.0.0 --port=${PORT:-8000}'"
   }
 }
