@@ -4,7 +4,7 @@
   "variables": [
     {
       "name": "baseUrl",
-      "value": "http://127.0.0.1:8000/api"
+      "value": "https://fiecfy-insano-production.up.railway.app/api"
     },
     {
       "name": "token",
@@ -672,7 +672,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://127.0.0.1:8000/api"
+      "value": "https://fiecfy-insano-production.up.railway.app/api"
     },
     {
       "key": "token",
