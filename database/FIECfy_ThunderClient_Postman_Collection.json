@@ -623,23 +623,6 @@
           }
         },
         {
-          "name": "Restaurar playlist",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{token}}"
-              }
-            ],
-            "url": "{{baseUrl}}/playlists/1/restaurar"
-          }
-        },
-        {
           "name": "Excluir definitivamente",
           "request": {
             "method": "DELETE",
@@ -654,6 +637,23 @@
               }
             ],
             "url": "{{baseUrl}}/playlists/1/definitivo"
+          }
+        },
+        {
+          "name": "Restaurar playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/playlists/1/restaurar"
           }
         },
         {
