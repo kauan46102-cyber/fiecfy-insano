@@ -14,6 +14,30 @@ Route::get('/saude', fn () => response()->json([
     'versao' => '1.0.0',
 ]));
 
+Route::get('/diagnostico', function () {
+    $nomes = array_values(array_filter(array_keys(getenv()), fn ($n) => str_starts_with($n, 'DB_') || str_starts_with($n, 'MYSQL')));
+    sort($nomes);
+    $info = [
+        'variaveis' => $nomes,
+        'conexao_padrao' => config('database.default'),
+        'host' => config('database.connections.mysql.host'),
+        'porta' => config('database.connections.mysql.port'),
+        'banco' => config('database.connections.mysql.database'),
+        'url_definida' => (bool) config('database.connections.mysql.url'),
+        'config_em_cache' => app()->configurationIsCached(),
+    ];
+
+    try {
+        \Illuminate\Support\Facades\DB::connection()->getPdo();
+        $info['conexao'] = 'ok';
+    } catch (\Throwable $e) {
+        $info['conexao'] = 'falhou';
+        $info['erro'] = $e->getMessage();
+    }
+
+    return response()->json($info);
+});
+
 Route::post('/cadastrar', [AutenticacaoController::class, 'cadastrar']);
 Route::post('/entrar', [AutenticacaoController::class, 'entrar']);
 
