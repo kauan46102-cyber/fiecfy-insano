@@ -20,7 +20,7 @@ class AutenticacaoController extends Controller
         $usuario = Usuario::create([
             'nome' => $requisicao->nome,
             'email' => $requisicao->email,
-            'senha' => Hash::make($requisicao->senha),
+            'senha' => $requisicao->senha,
             'url_avatar' => 'covers/avatar_anime.jpg',
             'bio' => 'Ouvinte FIECfy.',
             'papel' => 'ouvinte',

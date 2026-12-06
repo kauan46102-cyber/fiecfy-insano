@@ -8,7 +8,6 @@ use App\Models\Musica;
 use App\Models\Playlist;
 use App\Models\Usuario;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,7 +17,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'aluno@fiecfy.com'],
             [
                 'nome' => 'Aluno FIEC',
-                'senha' => Hash::make('12345678'),
+                'senha' => '12345678',
                 'url_avatar' => 'covers/avatar_anime.jpg',
                 'bio' => 'Ouvinte FIECfy.',
                 'papel' => 'admin',
